@@ -1,0 +1,106 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    subLayers = [
+        @./layers/materials.usda@,
+        @./layers/room_shell.usda@,
+        @./layers/furniture.usda@,
+        @./layers/sensors.usda@,
+        @./layers/lights.usda@
+    ]
+    upAxis = "Y"
+)
+
+over "World"
+{
+    custom string lapras:mqttBroker = "143.248.55.82"
+    custom int lapras:mqttPort = 1883
+    custom string lapras:mqttTopic = "virtual/+/to/context/updateContext"
+    custom string lapras:roomDescription = "KAIST N1 Smart Space Lab"
+    custom string lapras:roomName = "N1 Lab Room"
+    custom string lapras:samplePayload = '''{
+  "state": {
+    "power": "off",
+    "proximity_status": "far",
+    "motion_status": "no_motion",
+    "activity_status": "idle",
+    "activity_detected": "false",
+    "light_status": "dim",
+    "temperature_status": "normal",
+    "door_status": "closed",
+    "preset_mode": "off",
+    "light_power": 0,
+    "aircon_power": "off"
+  },
+  "sensors": {
+    "light_1": {
+      "value": 109.52,
+      "unit": "lux",
+      "metadata": {
+        "light_status": "indoor_light",
+        "sunlight_threshold": 1000.0,
+        "indoor_threshold": 10.0
+      }
+    },
+    "temperature_1": {
+      "value": 24.4,
+      "unit": "C",
+      "metadata": {
+        "temperature_status": "normal",
+        "hot_threshold": 28.0,
+        "cold_threshold": 22.0
+      }
+    }
+  },
+  "flat": {
+    "infrared_1_cm": 150,
+    "infrared_2_cm": 150,
+    "infrared_3_cm": 150,
+    "infrared_4_cm": 150,
+    "infrared_1_threshold_cm": 149,
+    "infrared_2_threshold_cm": 149,
+    "infrared_3_threshold_cm": 149,
+    "infrared_4_threshold_cm": 149,
+    "distance_1_cm": 130,
+    "distance_2_cm": 130,
+    "distance_3_cm": 130,
+    "distance_4_cm": 130,
+    "distance_1_threshold_cm": 129,
+    "distance_2_threshold_cm": 129,
+    "distance_3_threshold_cm": 129,
+    "distance_4_threshold_cm": 129,
+    "light_1": 109.52,
+    "light_1_indoor_threshold": 10.0,
+    "temperature_1": 24.4,
+    "motion_status": "no_motion",
+    "tilt_ac_1": 0,
+    "tilt_ac_2": 0,
+    "activity_s1a": "empty",
+    "activity_s2a": "empty",
+    "activity_s3a": "empty",
+    "activity_s4a": "empty",
+    "activity_s5a": "empty",
+    "activity_s6a": "empty",
+    "activity_s7a": "empty",
+    "activity_s8a": "empty",
+    "activity_s9a": "empty",
+    "activity_s10a": "empty",
+    "activity_s11a": "empty"
+  }
+}'''
+
+    def Xform "Cameras"
+    {
+        def Camera "InteriorCam"
+        {
+            float2 clippingRange = (0.05, 1000)
+            float focalLength = 18
+            float horizontalAperture = 24
+            float verticalAperture = 15
+            matrix4d xformOp:transform = ( (-0.7840458244617614, 0, 0.6207029443655612, 0), (0.2426328470950824, 0.9204331082108996, 0.3064835963306304, -0), (-0.5713155403580505, 0.39090010656077145, -0.7216617351891165, 0), (0.6000000000000001, 2.3000000000000007, 0.6000000000000002, 1.0000000000000002) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+    }
+}
+

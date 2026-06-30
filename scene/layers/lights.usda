@@ -1,0 +1,51 @@
+#usda 1.0
+(
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "World"
+{
+    def Xform "Lights"
+    {
+        def DomeLight "Dome"
+        {
+            color3f inputs:color = (0.91, 0.94, 0.96)
+            float inputs:intensity = 3000
+        }
+
+        def DistantLight "Sun"
+        {
+            float inputs:angle = 1
+            color3f inputs:color = (1, 0.97, 0.94)
+            float inputs:intensity = 8000
+            float3 xformOp:rotateXYZ = (-55, 30, 0)
+            uniform token[] xformOpOrder = ["xformOp:rotateXYZ"]
+        }
+
+        def RectLight "CeilingPanel_Front"
+        {
+            color3f inputs:color = (1, 0.98, 0.92)
+            float inputs:height = 1
+            float inputs:intensity = 12000
+            float inputs:width = 1.6
+            custom bool visibleInPrimaryRay = 0
+            float xformOp:rotateX = -90
+            double3 xformOp:translate = (2.5, 2.75, 1.7999999999999998)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateX"]
+        }
+
+        def RectLight "CeilingPanel_Back"
+        {
+            color3f inputs:color = (1, 0.98, 0.92)
+            float inputs:height = 1
+            float inputs:intensity = 12000
+            float inputs:width = 1.6
+            custom bool visibleInPrimaryRay = 0
+            float xformOp:rotateX = -90
+            double3 xformOp:translate = (2.5, 2.75, 4.199999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateX"]
+        }
+    }
+}
+

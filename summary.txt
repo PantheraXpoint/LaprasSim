@@ -1,0 +1,170 @@
+LAPRAS OMNIVERSE VIEWER — PROJECT SUMMARY
+==========================================
+
+## 1. What this project is
+
+A migration of the LAPRAS++ Smart Room 3D sensor visualization from a
+browser-based A-Frame / Three.js stack to **NVIDIA Omniverse Kit App
+Streaming**.
+
+- The smart-room scene (walls, furniture, sensors, chairs, ACs, TVs) is
+  defined in `smart_room.xml` and converted to OpenUSD (`smart_room.usda`)
+  via a custom `xml_to_usd.py` script. Sensor binding metadata (sourceKey,
+  bindingType, thresholds, activity keys, etc.) is preserved as USD custom
+  attributes prefixed with `lapras:`.
+- A headless **Kit application** (`lapras.viewer_streaming.kit`) runs on
+  an RTX server, renders the scene with **RTX ray tracing** + **PhysX**,
+  and streams pixels over **WebRTC** to any Chromium browser.
+- Two custom Kit extensions:
+    - `lapras.setup` — loads the USD on startup, applies camera/lighting.
+    - `lapras.messaging` — bidirectional bridge between the web UI and Kit
+      (control button presses → `/api/control/command`; live sensor data
+      from `/api/latest` → scene updates).
+- A Vite-based **web-viewer-sample** client (port 5173) receives the
+  WebRTC stream (ports 49100 signaling / 47998 media) and provides UI
+  overlays.
+- Live data path: existing MQTT broker → Python service (flatten +
+  /api/latest + RAG/captions) → Kit extension polls the HTTP API → sensor
+  prims update color / emissive in real time.
+
+Hardware: Ubuntu 22.04 host, 4× RTX 3090. GPU 0 dedicated to Kit
+rendering; GPUs 1–3 reserved for existing captioning / embedding / RAG
+models. Runs inside an `nvidia/cuda` Docker container with
+`NVIDIA_DRIVER_CAPABILITIES=all` so Vulkan/GL libs are injected.
+
+## 2. Project goals (three pillars)
+
+1. **Visualization** — RTX-rendered smart room driven by live MQTT sensor
+   data, viewable from any laptop browser.
+2. **Simulation** — leverage PhysX + USD for physics-accurate sensor and
+   actor modeling.
+3. **Data curation** — use Omniverse Replicator to generate labeled
+   synthetic datasets for activity-recognition research.
+
+
+==========================================================================
+## SLIDE EMPHASIS #1 (MAJOR) — How Omniverse helps with SCALABILITY
+==========================================================================
+
+The previous A-Frame/Three.js viewer rendered in the *client* browser.
+That model does not scale along several axes; Omniverse Kit App Streaming
+addresses each:
+
+(a) **Compute is centralized, not per-client.**
+    The heavy work (ray tracing, PhysX, USD composition) happens once on
+    the RTX server. Adding clients means adding browser tabs, not GPUs.
+    A MacBook with no discrete GPU sees the same RTX-quality render as a
+    workstation — only pixels travel over WebRTC.
+
+(b) **Scene complexity is decoupled from client capability.**
+    The smart room today is small (rooms, sensors, furniture), but the
+    same pipeline can host an entire building, campus, or factory floor
+    with millions of prims. The browser still receives a fixed-bitrate
+    video stream — no Three.js scene-graph bloat, no client-side memory
+    blow-up.
+
+(c) **OpenUSD as the scalable scene format.**
+    USD's layered composition lets multiple teams (sensors, furniture,
+    activity labels, robots) edit independent sublayers without merge
+    conflicts. New rooms / floors are added by composing additional
+    layers, not by editing one monolithic XML. Custom attributes
+    (`lapras:*`) carry semantic metadata along with geometry, so the
+    runtime extension scales by *walking prims*, not by hard-coding
+    sensor lists.
+
+(d) **Headless + containerized = horizontally scalable deployment.**
+    The Kit app runs `--no-window --allow-root` inside Docker. Multiple
+    instances can be pinned to different GPUs (`CUDA_VISIBLE_DEVICES`),
+    so one server can serve many simultaneous user sessions, or many
+    independent simulation runs, in parallel.
+
+(e) **One scene, many consumers.**
+    The same USD scene that drives the live viewer also feeds:
+      - Replicator (synthetic data generation),
+      - PhysX simulation,
+      - downstream ML training pipelines.
+    No format conversion between "visualization assets" and "simulation
+    assets" — a single source of truth scales across use cases.
+
+(f) **Network-friendly streaming.**
+    WebRTC adapts bitrate to client bandwidth. Tailscale handles NAT
+    traversal. Adding a remote collaborator is "open a URL", not "ship
+    them the assets and hope their GPU is good enough".
+
+
+==========================================================================
+## SLIDE EMPHASIS #2 (MINOR) — Omniverse as a DATA-CURATION PIPELINE
+                              for my research direction
+==========================================================================
+
+My research direction is **activity recognition / context-aware
+computing in smart spaces** (LAPRAS). Real-world labeled data is the
+chronic bottleneck: collecting it requires instrumented rooms, human
+subjects, and manual labeling, and the resulting datasets are small,
+biased to one room layout, and privacy-constrained.
+
+Omniverse — specifically **Replicator** — turns the same USD smart room
+into a synthetic-data factory:
+
+(1) **Ground-truth comes for free.**
+    Because the activity (`lapras:activityKey` on chairs), sensor
+    bindings (`lapras:sourceKey`, `lapras:bindingType`), and object
+    identities (`lapras:id`) are already encoded as USD custom
+    attributes, Replicator can emit perfectly labeled frames: per-sensor
+    readings, occupancy states, and per-pixel semantic masks, all
+    aligned automatically.
+
+(2) **Domain randomization at scale.**
+    Replicator can randomize lighting (dome + sun intensity, time of
+    day), furniture placement, materials, chair occupancy, human-actor
+    poses, and sensor noise — producing thousands of physically-plausible
+    variants of the same room. This directly addresses the
+    one-room-overfit problem of real LAPRAS data.
+
+(3) **Sensor-faithful simulation, not just pretty pictures.**
+    PhysX + RTX let me model the actual sensing modalities (IR
+    line-of-sight, distance/ToF, motion detection, light levels) with
+    physical accuracy, so the synthetic readings transfer to the real
+    deployment instead of being "vision-only" surrogates.
+
+(4) **Closed-loop curation.**
+    The same scene serves three roles in sequence:
+       live viewer (collect real telemetry) →
+       Replicator (generate synthetic counterparts of rare/edge cases) →
+       trained model (fed back into the LAPRAS RAG/caption stack already
+       running on GPUs 1–3).
+    The Kit app, the simulation, and the data pipeline share one USD
+    source of truth — no duplicated scene authoring.
+
+(5) **Privacy and reproducibility.**
+    Synthetic occupants sidestep IRB / consent issues for human subjects
+    work, and every dataset is exactly reproducible from a seed + USD
+    revision — important for publishable results.
+
+In short: the same Omniverse stack I am standing up for visualization
+*is already* the data-curation pipeline my research needs. The
+visualization milestone (current) and the Replicator milestone
+(roadmap item #5) are the same system viewed at different points in the
+loop.
+
+
+==========================================================================
+## Current status / roadmap
+==========================================================================
+
+DONE:
+  - XML → USD converter (`xml_to_usd.py`) with full sensor metadata.
+  - Containerized RTX/Vulkan environment.
+  - Kit streaming app builds and serves WebRTC to a browser.
+  - Smart-room USD loads on startup via `auto_load_usd`.
+
+NEXT:
+  - Camera / scene polish (interior camera, optional drop-ceiling for
+    top-down view).
+  - `lapras.stream` extension: poll `/api/latest`, walk sensor prims,
+    apply colour/emissive updates (port of `updateSensors / updateChairs
+    / updateACs` from the A-Frame JS).
+  - `lapras.messaging` integration: control buttons web UI →
+    `/api/control/command`.
+  - Replicator pipeline: randomized scenes for synthetic activity-label
+    + sensor ground-truth datasets.

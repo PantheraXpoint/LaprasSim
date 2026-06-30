@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 scene/_author.py)",
+      "Bash(rm -rf kit-app-template/source/extensions/lapras.setup/data/scene)",
+      "Bash(mkdir -p kit-app-template/source/extensions/lapras.setup/data/scene)",
+      "Bash(cp scene/smart_room.usda kit-app-template/source/extensions/lapras.setup/data/scene/)",
+      "Bash(cp -r scene/layers kit-app-template/source/extensions/lapras.setup/data/scene/)",
+      "Bash(./repo.sh build *)"
+    ]
+  }
+}

@@ -1,0 +1,298 @@
+#usda 1.0
+(
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "World"
+{
+    def Scope "Materials"
+    {
+        def Material "floor"
+        {
+            token outputs:surface.connect = </World/Materials/floor/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.89411765, 0.9137255, 0.9411765)
+                color3f inputs:emissiveColor = (0, 0, 0)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.85
+                token outputs:surface
+            }
+        }
+
+        def Material "ceiling"
+        {
+            token outputs:surface.connect = </World/Materials/ceiling/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.93333334, 0.9490196, 0.96862745)
+                color3f inputs:emissiveColor = (0, 0, 0)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.9
+                token outputs:surface
+            }
+        }
+
+        def Material "wall"
+        {
+            token outputs:surface.connect = </World/Materials/wall/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.8352941, 0.8666667, 0.9098039)
+                color3f inputs:emissiveColor = (0, 0, 0)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.85
+                token outputs:surface
+            }
+        }
+
+        def Material "glass"
+        {
+            token outputs:surface.connect = </World/Materials/glass/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.65882355, 0.83137256, 0.9411765)
+                color3f inputs:emissiveColor = (0, 0, 0)
+                float inputs:metallic = 0
+                float inputs:opacity = 0.4
+                float inputs:roughness = 0.15
+                token outputs:surface
+            }
+        }
+
+        def Material "table_top"
+        {
+            token outputs:surface.connect = </World/Materials/table_top/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.54509807, 0.41960785, 0.2901961)
+                color3f inputs:emissiveColor = (0, 0, 0)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.6
+                token outputs:surface
+            }
+        }
+
+        def Material "table_leg"
+        {
+            token outputs:surface.connect = </World/Materials/table_leg/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.21568628, 0.25490198, 0.31764707)
+                color3f inputs:emissiveColor = (0, 0, 0)
+                float inputs:metallic = 0.2
+                float inputs:roughness = 0.5
+                token outputs:surface
+            }
+        }
+
+        def Material "chair_seat"
+        {
+            token outputs:surface.connect = </World/Materials/chair_seat/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.41960785, 0.44705883, 0.5019608)
+                color3f inputs:emissiveColor = (0, 0, 0)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.7
+                token outputs:surface
+            }
+        }
+
+        def Material "chair_leg"
+        {
+            token outputs:surface.connect = </World/Materials/chair_leg/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.21568628, 0.25490198, 0.31764707)
+                color3f inputs:emissiveColor = (0, 0, 0)
+                float inputs:metallic = 0.2
+                float inputs:roughness = 0.5
+                token outputs:surface
+            }
+        }
+
+        def Material "tv_body"
+        {
+            token outputs:surface.connect = </World/Materials/tv_body/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.1764706, 0.21568628, 0.28235295)
+                color3f inputs:emissiveColor = (0, 0, 0)
+                float inputs:metallic = 0.1
+                float inputs:roughness = 0.4
+                token outputs:surface
+            }
+        }
+
+        def Material "ac_idle"
+        {
+            token outputs:surface.connect = </World/Materials/ac_idle/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.2627451, 0.7137255, 0.9411765)
+                color3f inputs:emissiveColor = (0, 0, 0)
+                float inputs:metallic = 0.05
+                float inputs:roughness = 0.5
+                token outputs:surface
+            }
+        }
+
+        def Material "sensor_dist"
+        {
+            token outputs:surface.connect = </World/Materials/sensor_dist/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.9372549, 0.26666668, 0.26666668)
+                color3f inputs:emissiveColor = (0, 0, 0)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.4
+                token outputs:surface
+            }
+        }
+
+        def Material "sensor_ir"
+        {
+            token outputs:surface.connect = </World/Materials/sensor_ir/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.95686275, 0.44705883, 0.7137255)
+                color3f inputs:emissiveColor = (0, 0, 0)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.4
+                token outputs:surface
+            }
+        }
+
+        def Material "sensor_mot"
+        {
+            token outputs:surface.connect = </World/Materials/sensor_mot/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.91764706, 0.7019608, 0.03137255)
+                color3f inputs:emissiveColor = (0, 0, 0)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.4
+                token outputs:surface
+            }
+        }
+
+        def Material "sensor_temp"
+        {
+            token outputs:surface.connect = </World/Materials/sensor_temp/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.8627451, 0.14901961, 0.14901961)
+                color3f inputs:emissiveColor = (0, 0, 0)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.4
+                token outputs:surface
+            }
+        }
+
+        def Material "sensor_light"
+        {
+            token outputs:surface.connect = </World/Materials/sensor_light/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.98039216, 0.8, 0.08235294)
+                color3f inputs:emissiveColor = (0, 0, 0)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.4
+                token outputs:surface
+            }
+        }
+
+        def Material "sensor_mount"
+        {
+            token outputs:surface.connect = </World/Materials/sensor_mount/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.12156863, 0.16078432, 0.21568628)
+                color3f inputs:emissiveColor = (0, 0, 0)
+                float inputs:metallic = 0.3
+                float inputs:roughness = 0.5
+                token outputs:surface
+            }
+        }
+
+        def Material "sensor_lens"
+        {
+            token outputs:surface.connect = </World/Materials/sensor_lens/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.043137256, 0.07058824, 0.1254902)
+                color3f inputs:emissiveColor = (0, 0, 0)
+                float inputs:metallic = 0.1
+                float inputs:roughness = 0.15
+                token outputs:surface
+            }
+        }
+
+        def Material "ac_grille"
+        {
+            token outputs:surface.connect = </World/Materials/ac_grille/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.12156863, 0.16078432, 0.21568628)
+                color3f inputs:emissiveColor = (0, 0, 0)
+                float inputs:metallic = 0.2
+                float inputs:roughness = 0.35
+                token outputs:surface
+            }
+        }
+
+        def Material "ac_vent"
+        {
+            token outputs:surface.connect = </World/Materials/ac_vent/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.05882353, 0.09019608, 0.16470589)
+                color3f inputs:emissiveColor = (0, 0, 0)
+                float inputs:metallic = 0.3
+                float inputs:roughness = 0.45
+                token outputs:surface
+            }
+        }
+    }
+}
+

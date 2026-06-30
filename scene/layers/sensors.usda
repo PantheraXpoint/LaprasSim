@@ -1,0 +1,491 @@
+#usda 1.0
+(
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "World"
+{
+    def Xform "Sensors"
+    {
+        def Xform "_Prototypes"
+        {
+            def Xform "dist"
+            {
+                def Cylinder "Mount"
+                {
+                    uniform token axis = "Y"
+                    double height = 0.01
+                    custom rel material:binding = </World/Materials/sensor_mount>
+                    double radius = 0.06
+                    double3 xformOp:translate = (0, -0.012, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "Body"
+                {
+                    uniform token axis = "Y"
+                    double height = 0.025
+                    custom rel material:binding = </World/Materials/sensor_dist>
+                    double radius = 0.035
+                    double3 xformOp:translate = (0, 0, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Sphere "Lens"
+                {
+                    custom rel material:binding = </World/Materials/sensor_lens>
+                    double radius = 0.022
+                    double3 xformOp:translate = (0, 0.025, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+            }
+
+            def Xform "ir"
+            {
+                def Cylinder "Mount"
+                {
+                    uniform token axis = "Y"
+                    double height = 0.01
+                    custom rel material:binding = </World/Materials/sensor_mount>
+                    double radius = 0.062
+                    double3 xformOp:translate = (0, -0.012, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cube "Body"
+                {
+                    custom rel material:binding = </World/Materials/sensor_ir>
+                    double size = 1
+                    float3 xformOp:scale = (0.1, 0.03, 0.05)
+                    double3 xformOp:translate = (0, 0.005, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Sphere "Eye"
+                {
+                    custom rel material:binding = </World/Materials/sensor_lens>
+                    double radius = 0.014
+                    double3 xformOp:translate = (0, 0.005, 0.025)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+            }
+
+            def Xform "mot"
+            {
+                def Cylinder "Mount"
+                {
+                    uniform token axis = "Y"
+                    double height = 0.01
+                    custom rel material:binding = </World/Materials/sensor_mount>
+                    double radius = 0.08
+                    double3 xformOp:translate = (0, -0.02, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "Base"
+                {
+                    uniform token axis = "Y"
+                    double height = 0.014
+                    custom rel material:binding = </World/Materials/sensor_mot>
+                    double radius = 0.055
+                    double3 xformOp:translate = (0, -0.007, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Sphere "Dome"
+                {
+                    custom rel material:binding = </World/Materials/sensor_mot>
+                    double radius = 0.045
+                    double3 xformOp:translate = (0, 0, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+            }
+
+            def Xform "light"
+            {
+                def Cylinder "Mount"
+                {
+                    uniform token axis = "Y"
+                    double height = 0.01
+                    custom rel material:binding = </World/Materials/sensor_mount>
+                    double radius = 0.06
+                    double3 xformOp:translate = (0, -0.012, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "Disc"
+                {
+                    uniform token axis = "Y"
+                    double height = 0.008
+                    custom rel material:binding = </World/Materials/sensor_light>
+                    double radius = 0.05
+                    double3 xformOp:translate = (0, 0, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "Sensor"
+                {
+                    uniform token axis = "Y"
+                    double height = 0.002
+                    custom rel material:binding = </World/Materials/sensor_lens>
+                    double radius = 0.018
+                    double3 xformOp:translate = (0, 0.005, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+            }
+
+            def Xform "temp"
+            {
+                def Cylinder "Mount"
+                {
+                    uniform token axis = "Y"
+                    double height = 0.01
+                    custom rel material:binding = </World/Materials/sensor_mount>
+                    double radius = 0.05
+                    double3 xformOp:translate = (0, -0.012, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cube "Body"
+                {
+                    custom rel material:binding = </World/Materials/sensor_temp>
+                    double size = 1
+                    float3 xformOp:scale = (0.05, 0.04, 0.05)
+                    double3 xformOp:translate = (0, 0.01, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cylinder "Probe"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.045
+                    custom rel material:binding = </World/Materials/sensor_mount>
+                    double radius = 0.004
+                    double3 xformOp:translate = (0, 0.01, 0.047)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+            }
+        }
+
+        def Xform "dist_dist_1" (
+            prepend references = </World/Sensors/_Prototypes/dist>
+        )
+        {
+            custom string lapras:attrKey = "distance_1_cm"
+            custom string lapras:bindingType = "threshold_lt"
+            custom string lapras:id = "dist-1"
+            custom string lapras:kind = "dist"
+            custom string lapras:label = "Dist 1"
+            custom string lapras:missingPolicy = "unknown"
+            custom string lapras:sourceKey = "distance_1_cm"
+            custom string lapras:thresholdKey = "distance_1_threshold_cm"
+            custom string lapras:thresholdSourceKey = "distance_1_threshold_cm"
+            double3 xformOp:translate = (0.18, 1.5, 3.9)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "dist_dist_2" (
+            prepend references = </World/Sensors/_Prototypes/dist>
+        )
+        {
+            custom string lapras:attrKey = "distance_2_cm"
+            custom string lapras:bindingType = "threshold_lt"
+            custom string lapras:id = "dist-2"
+            custom string lapras:kind = "dist"
+            custom string lapras:label = "Dist 2"
+            custom string lapras:missingPolicy = "unknown"
+            custom string lapras:sourceKey = "distance_2_cm"
+            custom string lapras:thresholdKey = "distance_2_threshold_cm"
+            custom string lapras:thresholdSourceKey = "distance_2_threshold_cm"
+            double3 xformOp:translate = (0.18, 1.5, 3.3)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "dist_dist_3" (
+            prepend references = </World/Sensors/_Prototypes/dist>
+        )
+        {
+            custom string lapras:attrKey = "distance_3_cm"
+            custom string lapras:bindingType = "threshold_lt"
+            custom string lapras:id = "dist-3"
+            custom string lapras:kind = "dist"
+            custom string lapras:label = "Dist 3"
+            custom string lapras:missingPolicy = "unknown"
+            custom string lapras:sourceKey = "distance_3_cm"
+            custom string lapras:thresholdKey = "distance_3_threshold_cm"
+            custom string lapras:thresholdSourceKey = "distance_3_threshold_cm"
+            double3 xformOp:translate = (0.18, 1.5, 2.1)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "dist_dist_4" (
+            prepend references = </World/Sensors/_Prototypes/dist>
+        )
+        {
+            custom string lapras:attrKey = "distance_4_cm"
+            custom string lapras:bindingType = "threshold_lt"
+            custom string lapras:id = "dist-4"
+            custom string lapras:kind = "dist"
+            custom string lapras:label = "Dist 4"
+            custom string lapras:missingPolicy = "unknown"
+            custom string lapras:sourceKey = "distance_4_cm"
+            custom string lapras:thresholdKey = "distance_4_threshold_cm"
+            custom string lapras:thresholdSourceKey = "distance_4_threshold_cm"
+            double3 xformOp:translate = (0.18, 1.5, 1.5)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "light_light_1" (
+            prepend references = </World/Sensors/_Prototypes/light>
+        )
+        {
+            custom string lapras:attrKey = "light_1"
+            custom string lapras:bindingType = "threshold_gt"
+            custom string lapras:id = "light-1"
+            custom string lapras:kind = "light"
+            custom string lapras:label = "Light"
+            custom string lapras:missingPolicy = "unknown"
+            custom string lapras:sourceKey = "light_1"
+            custom string lapras:thresholdSourceKey = "light_1_indoor_threshold"
+            double3 xformOp:translate = (0.18, 2.3, 2.7)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "temp_temp_1" (
+            prepend references = </World/Sensors/_Prototypes/temp>
+        )
+        {
+            custom string lapras:attrKey = "temperature_1"
+            custom string lapras:bindingType = "outside_range"
+            custom string lapras:id = "temp-1"
+            custom string lapras:kind = "temp"
+            custom string lapras:label = "Temp"
+            custom float lapras:maxValue = 28
+            custom float lapras:minValue = 22
+            custom string lapras:missingPolicy = "unknown"
+            custom string lapras:sourceKey = "temperature_1"
+            double3 xformOp:translate = (4, 2.25, 0.23)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "ir_ir_1" (
+            prepend references = </World/Sensors/_Prototypes/ir>
+        )
+        {
+            custom string lapras:attrKey = "infrared_1_cm"
+            custom string lapras:bindingType = "threshold_lt"
+            custom string lapras:id = "ir-1"
+            custom string lapras:kind = "ir"
+            custom string lapras:label = "Ir 1"
+            custom string lapras:missingPolicy = "unknown"
+            custom string lapras:sourceKey = "infrared_1_cm"
+            custom string lapras:thresholdKey = "infrared_1_threshold_cm"
+            custom string lapras:thresholdSourceKey = "infrared_1_threshold_cm"
+            double3 xformOp:translate = (4.82, 1.5, 4.08)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "ir_ir_2" (
+            prepend references = </World/Sensors/_Prototypes/ir>
+        )
+        {
+            custom string lapras:attrKey = "infrared_2_cm"
+            custom string lapras:bindingType = "threshold_lt"
+            custom string lapras:id = "ir-2"
+            custom string lapras:kind = "ir"
+            custom string lapras:label = "Ir 2"
+            custom string lapras:missingPolicy = "unknown"
+            custom string lapras:sourceKey = "infrared_2_cm"
+            custom string lapras:thresholdKey = "infrared_2_threshold_cm"
+            custom string lapras:thresholdSourceKey = "infrared_2_threshold_cm"
+            double3 xformOp:translate = (4.82, 1.5, 3.48)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "ir_ir_3" (
+            prepend references = </World/Sensors/_Prototypes/ir>
+        )
+        {
+            custom string lapras:attrKey = "infrared_3_cm"
+            custom string lapras:bindingType = "threshold_lt"
+            custom string lapras:id = "ir-3"
+            custom string lapras:kind = "ir"
+            custom string lapras:label = "Ir 3"
+            custom string lapras:missingPolicy = "unknown"
+            custom string lapras:sourceKey = "infrared_3_cm"
+            custom string lapras:thresholdKey = "infrared_3_threshold_cm"
+            custom string lapras:thresholdSourceKey = "infrared_3_threshold_cm"
+            double3 xformOp:translate = (4.82, 1.5, 2.28)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "ir_ir_4" (
+            prepend references = </World/Sensors/_Prototypes/ir>
+        )
+        {
+            custom string lapras:attrKey = "infrared_4_cm"
+            custom string lapras:bindingType = "threshold_lt"
+            custom string lapras:id = "ir-4"
+            custom string lapras:kind = "ir"
+            custom string lapras:label = "Ir 4"
+            custom string lapras:missingPolicy = "unknown"
+            custom string lapras:sourceKey = "infrared_4_cm"
+            custom string lapras:thresholdKey = "infrared_4_threshold_cm"
+            custom string lapras:thresholdSourceKey = "infrared_4_threshold_cm"
+            double3 xformOp:translate = (4.82, 1.5, 1.68)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "mot_mot_1" (
+            prepend references = </World/Sensors/_Prototypes/mot>
+        )
+        {
+            custom string lapras:attrKey = "motion_status"
+            custom string lapras:bindingType = "binary"
+            custom string lapras:id = "mot-1"
+            custom string lapras:kind = "mot"
+            custom string lapras:label = "Mot 1"
+            custom string lapras:missingPolicy = "unknown"
+            custom string lapras:sourceKey = "motion_status"
+            double3 xformOp:translate = (4.82, 2.74, 0.42)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "mot_mot_2" (
+            prepend references = </World/Sensors/_Prototypes/mot>
+        )
+        {
+            custom string lapras:attrKey = "motion_status"
+            custom string lapras:bindingType = "binary"
+            custom string lapras:id = "mot-2"
+            custom string lapras:kind = "mot"
+            custom string lapras:label = "Mot 2"
+            custom string lapras:missingPolicy = "unknown"
+            custom string lapras:sourceKey = "motion_status"
+            double3 xformOp:translate = (0.18, 2.74, 1.5)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "mot_mot_3" (
+            prepend references = </World/Sensors/_Prototypes/mot>
+        )
+        {
+            custom string lapras:attrKey = "motion_status"
+            custom string lapras:bindingType = "binary"
+            custom string lapras:id = "mot-3"
+            custom string lapras:kind = "mot"
+            custom string lapras:label = "Mot 3"
+            custom string lapras:missingPolicy = "unknown"
+            custom string lapras:sourceKey = "motion_status"
+            double3 xformOp:translate = (0.18, 2.74, 2.7)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "mot_mot_4" (
+            prepend references = </World/Sensors/_Prototypes/mot>
+        )
+        {
+            custom string lapras:attrKey = "motion_status"
+            custom string lapras:bindingType = "binary"
+            custom string lapras:id = "mot-4"
+            custom string lapras:kind = "mot"
+            custom string lapras:label = "Mot 4"
+            custom string lapras:missingPolicy = "unknown"
+            custom string lapras:sourceKey = "motion_status"
+            double3 xformOp:translate = (0.18, 2.74, 3.9)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "mot_mot_5" (
+            prepend references = </World/Sensors/_Prototypes/mot>
+        )
+        {
+            custom string lapras:attrKey = "motion_status"
+            custom string lapras:bindingType = "binary"
+            custom string lapras:id = "mot-5"
+            custom string lapras:kind = "mot"
+            custom string lapras:label = "Mot 5"
+            custom string lapras:missingPolicy = "unknown"
+            custom string lapras:sourceKey = "motion_status"
+            double3 xformOp:translate = (3.9, 2.74, 1.68)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "mot_mot_6" (
+            prepend references = </World/Sensors/_Prototypes/mot>
+        )
+        {
+            custom string lapras:attrKey = "motion_status"
+            custom string lapras:bindingType = "binary"
+            custom string lapras:id = "mot-6"
+            custom string lapras:kind = "mot"
+            custom string lapras:label = "Mot 6"
+            custom string lapras:missingPolicy = "unknown"
+            custom string lapras:sourceKey = "motion_status"
+            double3 xformOp:translate = (3.9, 2.74, 2.88)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "mot_mot_7" (
+            prepend references = </World/Sensors/_Prototypes/mot>
+        )
+        {
+            custom string lapras:attrKey = "motion_status"
+            custom string lapras:bindingType = "binary"
+            custom string lapras:id = "mot-7"
+            custom string lapras:kind = "mot"
+            custom string lapras:label = "Mot 7"
+            custom string lapras:missingPolicy = "unknown"
+            custom string lapras:sourceKey = "motion_status"
+            double3 xformOp:translate = (3.9, 2.74, 4.08)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "mot_mot_8" (
+            prepend references = </World/Sensors/_Prototypes/mot>
+        )
+        {
+            custom string lapras:attrKey = "motion_status"
+            custom string lapras:bindingType = "binary"
+            custom string lapras:id = "mot-8"
+            custom string lapras:kind = "mot"
+            custom string lapras:label = "Mot 8"
+            custom string lapras:missingPolicy = "unknown"
+            custom string lapras:sourceKey = "motion_status"
+            double3 xformOp:translate = (0.18, 2.74, 5.7)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "mot_mot_9" (
+            prepend references = </World/Sensors/_Prototypes/mot>
+        )
+        {
+            custom string lapras:attrKey = "motion_status"
+            custom string lapras:bindingType = "binary"
+            custom string lapras:id = "mot-9"
+            custom string lapras:kind = "mot"
+            custom string lapras:label = "Mot 9"
+            custom string lapras:missingPolicy = "unknown"
+            custom string lapras:sourceKey = "motion_status"
+            double3 xformOp:translate = (1.25, 2.74, 5.82)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "mot_mot_10" (
+            prepend references = </World/Sensors/_Prototypes/mot>
+        )
+        {
+            custom string lapras:attrKey = "motion_status"
+            custom string lapras:bindingType = "binary"
+            custom string lapras:id = "mot-10"
+            custom string lapras:kind = "mot"
+            custom string lapras:label = "Mot 10"
+            custom string lapras:missingPolicy = "unknown"
+            custom string lapras:sourceKey = "motion_status"
+            double3 xformOp:translate = (3.25, 2.74, 5.82)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+}
+

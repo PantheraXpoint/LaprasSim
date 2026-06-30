@@ -1,0 +1,914 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "World"
+{
+    custom int lapras:pollIntervalMs = 1000
+    custom string lapras:roomDescription = "KAIST N1 Smart Space Lab"
+    custom string lapras:roomName = "N1 Lab Room"
+    custom string lapras:samplePayload = '{"state": {"power": "off", "proximity_status": "far", "motion_status": "no_motion", "activity_status": "idle", "activity_detected": "false", "light_status": "dim", "temperature_status": "normal", "door_status": "closed", "preset_mode": "off", "light_power": 0, "aircon_power": "off"}, "sensors": {"light_1": {"value": 109.52, "unit": "lux", "metadata": {"light_status": "indoor_light", "sunlight_threshold": 1000.0, "indoor_threshold": 10.0}}, "temperature_1": {"value": 24.4, "unit": "C", "metadata": {"temperature_status": "normal", "hot_threshold": 28.0, "cold_threshold": 22.0}}, "infrared_1": {"value": 150, "unit": "cm", "metadata": {"threshold_cm": 149}}, "infrared_2": {"value": 150, "unit": "cm", "metadata": {"threshold_cm": 149}}, "infrared_3": {"value": 150, "unit": "cm", "metadata": {"threshold_cm": 149}}, "infrared_4": {"value": 150, "unit": "cm", "metadata": {"threshold_cm": 149}}, "distance_1": {"value": 130, "unit": "cm", "metadata": {"threshold_cm": 129, "distance_cm": 130}}, "distance_2": {"value": 130, "unit": "cm", "metadata": {"threshold_cm": 129, "distance_cm": 130}}, "distance_3": {"value": 130, "unit": "cm", "metadata": {"threshold_cm": 129, "distance_cm": 130}}, "distance_4": {"value": 130, "unit": "cm", "metadata": {"threshold_cm": 129, "distance_cm": 130}}}}'
+    custom string lapras:streamEndpoint = "/api/latest"
+
+    def Xform "Room"
+    {
+        def Cube "Floor"
+        {
+            color3f[] primvars:displayColor = [(0.89411765, 0.9137255, 0.9411765)]
+            double size = 1
+            float3 xformOp:scale = (5, 0.02, 6)
+            double3 xformOp:translate = (2.5, -0.01, 3)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def "Walls"
+        {
+            def Xform "wall_back"
+            {
+                def Cube "Seg_0"
+                {
+                    color3f[] primvars:displayColor = [(0.8352941, 0.8666667, 0.9098039)]
+                    double size = 1
+                    float3 xformOp:scale = (5, 2.8, 0.12)
+                    double3 xformOp:translate = (2.5, 1.4, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+            }
+
+            def Xform "wall_left"
+            {
+                def Cube "Seg_0"
+                {
+                    color3f[] primvars:displayColor = [(0.8352941, 0.8666667, 0.9098039)]
+                    double size = 1
+                    float3 xformOp:scale = (0.12, 2.8, 2.22)
+                    double3 xformOp:translate = (0, 1.4, 1.11)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "Seg_1"
+                {
+                    color3f[] primvars:displayColor = [(0.8352941, 0.8666667, 0.9098039)]
+                    double size = 1
+                    float3 xformOp:scale = (0.12, 0.75, 0.96)
+                    double3 xformOp:translate = (0, 0.375, 2.7)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "Seg_2"
+                {
+                    color3f[] primvars:displayColor = [(0.8352941, 0.8666667, 0.9098039)]
+                    double size = 1
+                    float3 xformOp:scale = (0.12, 0.75, 0.96)
+                    double3 xformOp:translate = (0, 2.425, 2.7)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "Window_3"
+                {
+                    color3f[] primvars:displayColor = [(0.65882355, 0.83137256, 0.9411765)]
+                    double size = 1
+                    float3 xformOp:scale = (0.036, 1.3, 0.96)
+                    double3 xformOp:translate = (0, 1.4, 2.7)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "Seg_4"
+                {
+                    color3f[] primvars:displayColor = [(0.8352941, 0.8666667, 0.9098039)]
+                    double size = 1
+                    float3 xformOp:scale = (0.12, 2.8, 2.82)
+                    double3 xformOp:translate = (0, 1.4, 4.59)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+            }
+
+            def Xform "wall_right"
+            {
+                def Cube "Seg_0"
+                {
+                    color3f[] primvars:displayColor = [(0.8352941, 0.8666667, 0.9098039)]
+                    double size = 1
+                    float3 xformOp:scale = (0.12, 2.8, 6)
+                    double3 xformOp:translate = (5, 1.4, 3)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+            }
+
+            def Xform "wall_front"
+            {
+                custom float lapras:doorOpenAngle = 90
+                custom string lapras:doorSensorKey = "door_status"
+
+                def Cube "Seg_0"
+                {
+                    color3f[] primvars:displayColor = [(0.8352941, 0.8666667, 0.9098039)]
+                    double size = 1
+                    float3 xformOp:scale = (4.075, 2.8, 0.12)
+                    double3 xformOp:translate = (2.0375, 1.4, 6)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "Seg_1"
+                {
+                    color3f[] primvars:displayColor = [(0.8352941, 0.8666667, 0.9098039)]
+                    double size = 1
+                    float3 xformOp:scale = (0.85, 0.8, 0.12)
+                    double3 xformOp:translate = (4.5, 2.4, 6)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "Seg_2"
+                {
+                    color3f[] primvars:displayColor = [(0.8352941, 0.8666667, 0.9098039)]
+                    double size = 1
+                    float3 xformOp:scale = (0.075, 2.8, 0.12)
+                    double3 xformOp:translate = (4.9625, 1.4, 6)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+            }
+        }
+    }
+
+    def Xform "Lights"
+    {
+        def DomeLight "Dome"
+        {
+            color3f inputs:color = (0.91, 0.94, 0.96)
+            float inputs:intensity = 800
+        }
+
+        def DistantLight "Sun"
+        {
+            float inputs:angle = 1
+            color3f inputs:color = (1, 0.97, 0.94)
+            float inputs:intensity = 3000
+            float3 xformOp:rotateXYZ = (-55, 30, 0)
+            uniform token[] xformOpOrder = ["xformOp:rotateXYZ"]
+        }
+    }
+
+    def Xform "Furniture"
+    {
+        def "tv_tv_1"
+        {
+            custom string lapras:id = "tv-1"
+            custom string lapras:kind = "tv"
+            custom string lapras:label = "TV"
+
+            def Cube "Body"
+            {
+                color3f[] primvars:displayColor = [(0.1764706, 0.21568628, 0.28235295)]
+                double size = 1
+                float3 xformOp:scale = (1.85, 1.05, 0.07)
+                double3 xformOp:translate = (2.5, 1.35, 0.18)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+        }
+
+        def "ac_ac_1"
+        {
+            custom string lapras:id = "ac-1"
+            custom string lapras:kind = "ac"
+            custom string lapras:label = "AC 1"
+
+            def Cube "Body"
+            {
+                color3f[] primvars:displayColor = [(0.2627451, 0.7137255, 0.9411765)]
+                double size = 1
+                float3 xformOp:scale = (0.75, 0.22, 0.55)
+                double3 xformOp:translate = (2.5, 2.62, 1.68)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+        }
+
+        def "ac_ac_2"
+        {
+            custom string lapras:id = "ac-2"
+            custom string lapras:kind = "ac"
+            custom string lapras:label = "AC 2"
+
+            def Cube "Body"
+            {
+                color3f[] primvars:displayColor = [(0.2627451, 0.7137255, 0.9411765)]
+                double size = 1
+                float3 xformOp:scale = (0.75, 0.22, 0.55)
+                double3 xformOp:translate = (2.5, 2.62, 3.48)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+        }
+
+        def "table_table_1"
+        {
+            custom string lapras:kind = "table"
+            custom string lapras:label = "Meeting Table"
+
+            def Cube "Top"
+            {
+                color3f[] primvars:displayColor = [(0.54509807, 0.41960785, 0.2901961)]
+                double size = 1
+                float3 xformOp:scale = (1.5, 0.08, 3)
+                double3 xformOp:translate = (2.4, 0.74, 2.7)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Leg_0"
+            {
+                color3f[] primvars:displayColor = [(0.21568628, 0.25490198, 0.31764707)]
+                double size = 1
+                float3 xformOp:scale = (0.06, 0.74, 0.06)
+                double3 xformOp:translate = (1.71, 0.37, 1.2600000000000002)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Leg_1"
+            {
+                color3f[] primvars:displayColor = [(0.21568628, 0.25490198, 0.31764707)]
+                double size = 1
+                float3 xformOp:scale = (0.06, 0.74, 0.06)
+                double3 xformOp:translate = (3.09, 0.37, 1.2600000000000002)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Leg_2"
+            {
+                color3f[] primvars:displayColor = [(0.21568628, 0.25490198, 0.31764707)]
+                double size = 1
+                float3 xformOp:scale = (0.06, 0.74, 0.06)
+                double3 xformOp:translate = (1.71, 0.37, 4.140000000000001)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Leg_3"
+            {
+                color3f[] primvars:displayColor = [(0.21568628, 0.25490198, 0.31764707)]
+                double size = 1
+                float3 xformOp:scale = (0.06, 0.74, 0.06)
+                double3 xformOp:translate = (3.09, 0.37, 4.140000000000001)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+        }
+
+        def Xform "chair_chair_1"
+        {
+            custom string lapras:activityKey = "activity_s1a"
+            custom string lapras:kind = "chair"
+            custom string lapras:label = "Chair 1"
+            float xformOp:rotateY = 0
+            double3 xformOp:translate = (1.25, 0, 1.5)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY"]
+
+            def Cube "Seat"
+            {
+                color3f[] primvars:displayColor = [(0.41960785, 0.44705883, 0.5019608)]
+                double size = 1
+                float3 xformOp:scale = (0.45, 0.05, 0.45)
+                double3 xformOp:translate = (0, 0.45, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Back"
+            {
+                color3f[] primvars:displayColor = [(0.41960785, 0.44705883, 0.5019608)]
+                double size = 1
+                float3 xformOp:scale = (0.45, 0.55, 0.05)
+                double3 xformOp:translate = (0, 0.75, -0.2)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+        }
+
+        def Xform "chair_chair_2"
+        {
+            custom string lapras:activityKey = "activity_s2a"
+            custom string lapras:kind = "chair"
+            custom string lapras:label = "Chair 2"
+            float xformOp:rotateY = 90
+            double3 xformOp:translate = (1.25, 0, 2.0999999999999996)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY"]
+
+            def Cube "Seat"
+            {
+                color3f[] primvars:displayColor = [(0.41960785, 0.44705883, 0.5019608)]
+                double size = 1
+                float3 xformOp:scale = (0.45, 0.05, 0.45)
+                double3 xformOp:translate = (0, 0.45, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Back"
+            {
+                color3f[] primvars:displayColor = [(0.41960785, 0.44705883, 0.5019608)]
+                double size = 1
+                float3 xformOp:scale = (0.45, 0.55, 0.05)
+                double3 xformOp:translate = (0, 0.75, -0.2)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+        }
+
+        def Xform "chair_chair_3"
+        {
+            custom string lapras:activityKey = "activity_s3a"
+            custom string lapras:kind = "chair"
+            custom string lapras:label = "Chair 3"
+            float xformOp:rotateY = 90
+            double3 xformOp:translate = (1.25, 0, 2.7)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY"]
+
+            def Cube "Seat"
+            {
+                color3f[] primvars:displayColor = [(0.41960785, 0.44705883, 0.5019608)]
+                double size = 1
+                float3 xformOp:scale = (0.45, 0.05, 0.45)
+                double3 xformOp:translate = (0, 0.45, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Back"
+            {
+                color3f[] primvars:displayColor = [(0.41960785, 0.44705883, 0.5019608)]
+                double size = 1
+                float3 xformOp:scale = (0.45, 0.55, 0.05)
+                double3 xformOp:translate = (0, 0.75, -0.2)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+        }
+
+        def Xform "chair_chair_4"
+        {
+            custom string lapras:activityKey = "activity_s4a"
+            custom string lapras:kind = "chair"
+            custom string lapras:label = "Chair 4"
+            float xformOp:rotateY = 90
+            double3 xformOp:translate = (1.25, 0, 3.3000000000000003)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY"]
+
+            def Cube "Seat"
+            {
+                color3f[] primvars:displayColor = [(0.41960785, 0.44705883, 0.5019608)]
+                double size = 1
+                float3 xformOp:scale = (0.45, 0.05, 0.45)
+                double3 xformOp:translate = (0, 0.45, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Back"
+            {
+                color3f[] primvars:displayColor = [(0.41960785, 0.44705883, 0.5019608)]
+                double size = 1
+                float3 xformOp:scale = (0.45, 0.55, 0.05)
+                double3 xformOp:translate = (0, 0.75, -0.2)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+        }
+
+        def Xform "chair_chair_5"
+        {
+            custom string lapras:activityKey = "activity_s5a"
+            custom string lapras:kind = "chair"
+            custom string lapras:label = "Chair 5"
+            float xformOp:rotateY = 180
+            double3 xformOp:translate = (1.25, 0, 3.9000000000000004)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY"]
+
+            def Cube "Seat"
+            {
+                color3f[] primvars:displayColor = [(0.41960785, 0.44705883, 0.5019608)]
+                double size = 1
+                float3 xformOp:scale = (0.45, 0.05, 0.45)
+                double3 xformOp:translate = (0, 0.45, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Back"
+            {
+                color3f[] primvars:displayColor = [(0.41960785, 0.44705883, 0.5019608)]
+                double size = 1
+                float3 xformOp:scale = (0.45, 0.55, 0.05)
+                double3 xformOp:translate = (0, 0.75, -0.2)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+        }
+
+        def Xform "chair_chair_6"
+        {
+            custom string lapras:activityKey = "activity_s6a"
+            custom string lapras:kind = "chair"
+            custom string lapras:label = "Chair 6"
+            float xformOp:rotateY = 180
+            double3 xformOp:translate = (3.5, 0, 4.08)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY"]
+
+            def Cube "Seat"
+            {
+                color3f[] primvars:displayColor = [(0.41960785, 0.44705883, 0.5019608)]
+                double size = 1
+                float3 xformOp:scale = (0.45, 0.05, 0.45)
+                double3 xformOp:translate = (0, 0.45, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Back"
+            {
+                color3f[] primvars:displayColor = [(0.41960785, 0.44705883, 0.5019608)]
+                double size = 1
+                float3 xformOp:scale = (0.45, 0.55, 0.05)
+                double3 xformOp:translate = (0, 0.75, -0.2)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+        }
+
+        def Xform "chair_chair_7"
+        {
+            custom string lapras:activityKey = "activity_s7a"
+            custom string lapras:kind = "chair"
+            custom string lapras:label = "Chair 7"
+            float xformOp:rotateY = -90
+            double3 xformOp:translate = (3.5, 0, 1.6800000000000002)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY"]
+
+            def Cube "Seat"
+            {
+                color3f[] primvars:displayColor = [(0.41960785, 0.44705883, 0.5019608)]
+                double size = 1
+                float3 xformOp:scale = (0.45, 0.05, 0.45)
+                double3 xformOp:translate = (0, 0.45, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Back"
+            {
+                color3f[] primvars:displayColor = [(0.41960785, 0.44705883, 0.5019608)]
+                double size = 1
+                float3 xformOp:scale = (0.45, 0.55, 0.05)
+                double3 xformOp:translate = (0, 0.75, -0.2)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+        }
+
+        def Xform "chair_chair_8"
+        {
+            custom string lapras:activityKey = "activity_s8a"
+            custom string lapras:kind = "chair"
+            custom string lapras:label = "Chair 8"
+            float xformOp:rotateY = -90
+            double3 xformOp:translate = (3.5, 0, 2.2800000000000002)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY"]
+
+            def Cube "Seat"
+            {
+                color3f[] primvars:displayColor = [(0.41960785, 0.44705883, 0.5019608)]
+                double size = 1
+                float3 xformOp:scale = (0.45, 0.05, 0.45)
+                double3 xformOp:translate = (0, 0.45, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Back"
+            {
+                color3f[] primvars:displayColor = [(0.41960785, 0.44705883, 0.5019608)]
+                double size = 1
+                float3 xformOp:scale = (0.45, 0.55, 0.05)
+                double3 xformOp:translate = (0, 0.75, -0.2)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+        }
+
+        def Xform "chair_chair_9"
+        {
+            custom string lapras:activityKey = "activity_s9a"
+            custom string lapras:kind = "chair"
+            custom string lapras:label = "Chair 9"
+            float xformOp:rotateY = -90
+            double3 xformOp:translate = (3.5, 0, 2.88)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY"]
+
+            def Cube "Seat"
+            {
+                color3f[] primvars:displayColor = [(0.41960785, 0.44705883, 0.5019608)]
+                double size = 1
+                float3 xformOp:scale = (0.45, 0.05, 0.45)
+                double3 xformOp:translate = (0, 0.45, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Back"
+            {
+                color3f[] primvars:displayColor = [(0.41960785, 0.44705883, 0.5019608)]
+                double size = 1
+                float3 xformOp:scale = (0.45, 0.55, 0.05)
+                double3 xformOp:translate = (0, 0.75, -0.2)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+        }
+
+        def Xform "chair_chair_10"
+        {
+            custom string lapras:activityKey = "activity_s10a"
+            custom string lapras:kind = "chair"
+            custom string lapras:label = "Chair 10"
+            float xformOp:rotateY = -90
+            double3 xformOp:translate = (3.5, 0, 3.4799999999999995)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY"]
+
+            def Cube "Seat"
+            {
+                color3f[] primvars:displayColor = [(0.41960785, 0.44705883, 0.5019608)]
+                double size = 1
+                float3 xformOp:scale = (0.45, 0.05, 0.45)
+                double3 xformOp:translate = (0, 0.45, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Back"
+            {
+                color3f[] primvars:displayColor = [(0.41960785, 0.44705883, 0.5019608)]
+                double size = 1
+                float3 xformOp:scale = (0.45, 0.55, 0.05)
+                double3 xformOp:translate = (0, 0.75, -0.2)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+        }
+
+        def Xform "chair_chair_11"
+        {
+            custom string lapras:activityKey = "activity_s11a"
+            custom string lapras:kind = "chair"
+            custom string lapras:label = "Chair 11"
+            float xformOp:rotateY = 0
+            double3 xformOp:translate = (3.5, 0, 1.08)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY"]
+
+            def Cube "Seat"
+            {
+                color3f[] primvars:displayColor = [(0.41960785, 0.44705883, 0.5019608)]
+                double size = 1
+                float3 xformOp:scale = (0.45, 0.05, 0.45)
+                double3 xformOp:translate = (0, 0.45, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Back"
+            {
+                color3f[] primvars:displayColor = [(0.41960785, 0.44705883, 0.5019608)]
+                double size = 1
+                float3 xformOp:scale = (0.45, 0.55, 0.05)
+                double3 xformOp:translate = (0, 0.75, -0.2)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+        }
+
+        def Xform "chair_chair_12"
+        {
+            custom string lapras:activityKey = "activity_s12a"
+            custom string lapras:kind = "chair"
+            custom string lapras:label = "Chair 12"
+            float xformOp:rotateY = 180
+            double3 xformOp:translate = (2.5, 0, 4.800000000000001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY"]
+
+            def Cube "Seat"
+            {
+                color3f[] primvars:displayColor = [(0.41960785, 0.44705883, 0.5019608)]
+                double size = 1
+                float3 xformOp:scale = (0.45, 0.05, 0.45)
+                double3 xformOp:translate = (0, 0.45, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Back"
+            {
+                color3f[] primvars:displayColor = [(0.41960785, 0.44705883, 0.5019608)]
+                double size = 1
+                float3 xformOp:scale = (0.45, 0.55, 0.05)
+                double3 xformOp:translate = (0, 0.75, -0.2)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+        }
+    }
+
+    def Xform "Sensors"
+    {
+        def Sphere "dist_dist_1"
+        {
+            custom string lapras:attrKey = "distance_1_cm"
+            custom string lapras:bindingType = "threshold_lt"
+            custom string lapras:id = "dist-1"
+            custom string lapras:kind = "dist"
+            custom string lapras:label = "Dist 1"
+            custom string lapras:missingPolicy = "unknown"
+            custom string lapras:sourceKey = "distance_1_cm"
+            custom string lapras:thresholdKey = "distance_1_threshold_cm"
+            custom string lapras:thresholdSourceKey = "distance_1_threshold_cm"
+            color3f[] primvars:displayColor = [(0.9372549, 0.26666668, 0.26666668)]
+            double radius = 0.05
+            double3 xformOp:translate = (0.18, 1.5, 3.9)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "dist_dist_2"
+        {
+            custom string lapras:attrKey = "distance_2_cm"
+            custom string lapras:bindingType = "threshold_lt"
+            custom string lapras:id = "dist-2"
+            custom string lapras:kind = "dist"
+            custom string lapras:label = "Dist 2"
+            custom string lapras:missingPolicy = "unknown"
+            custom string lapras:sourceKey = "distance_2_cm"
+            custom string lapras:thresholdKey = "distance_2_threshold_cm"
+            custom string lapras:thresholdSourceKey = "distance_2_threshold_cm"
+            color3f[] primvars:displayColor = [(0.9372549, 0.26666668, 0.26666668)]
+            double radius = 0.05
+            double3 xformOp:translate = (0.18, 1.5, 3.3)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "dist_dist_3"
+        {
+            custom string lapras:attrKey = "distance_3_cm"
+            custom string lapras:bindingType = "threshold_lt"
+            custom string lapras:id = "dist-3"
+            custom string lapras:kind = "dist"
+            custom string lapras:label = "Dist 3"
+            custom string lapras:missingPolicy = "unknown"
+            custom string lapras:sourceKey = "distance_3_cm"
+            custom string lapras:thresholdKey = "distance_3_threshold_cm"
+            custom string lapras:thresholdSourceKey = "distance_3_threshold_cm"
+            color3f[] primvars:displayColor = [(0.9372549, 0.26666668, 0.26666668)]
+            double radius = 0.05
+            double3 xformOp:translate = (0.18, 1.5, 2.1)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "dist_dist_4"
+        {
+            custom string lapras:attrKey = "distance_4_cm"
+            custom string lapras:bindingType = "threshold_lt"
+            custom string lapras:id = "dist-4"
+            custom string lapras:kind = "dist"
+            custom string lapras:label = "Dist 4"
+            custom string lapras:missingPolicy = "unknown"
+            custom string lapras:sourceKey = "distance_4_cm"
+            custom string lapras:thresholdKey = "distance_4_threshold_cm"
+            custom string lapras:thresholdSourceKey = "distance_4_threshold_cm"
+            color3f[] primvars:displayColor = [(0.9372549, 0.26666668, 0.26666668)]
+            double radius = 0.05
+            double3 xformOp:translate = (0.18, 1.5, 1.5)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "light_light_1"
+        {
+            custom string lapras:attrKey = "light_1"
+            custom string lapras:bindingType = "threshold_gt"
+            custom string lapras:id = "light-1"
+            custom string lapras:kind = "light"
+            custom string lapras:label = "Light"
+            custom string lapras:missingPolicy = "unknown"
+            custom string lapras:sourceKey = "light_1"
+            custom string lapras:thresholdSourceKey = "light_1_indoor_threshold"
+            color3f[] primvars:displayColor = [(0.98039216, 0.8, 0.08235294)]
+            double radius = 0.06
+            double3 xformOp:translate = (0.18, 2.3, 2.7)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "temp_temp_1"
+        {
+            custom string lapras:attrKey = "temperature_1"
+            custom string lapras:bindingType = "outside_range"
+            custom string lapras:id = "temp-1"
+            custom string lapras:kind = "temp"
+            custom string lapras:label = "Temp"
+            custom float lapras:maxValue = 28
+            custom float lapras:minValue = 22
+            custom string lapras:missingPolicy = "unknown"
+            custom string lapras:sourceKey = "temperature_1"
+            color3f[] primvars:displayColor = [(0.8627451, 0.14901961, 0.14901961)]
+            double radius = 0.06
+            double3 xformOp:translate = (4, 2.25, 0.23)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "ir_ir_1"
+        {
+            custom string lapras:attrKey = "infrared_1_cm"
+            custom string lapras:bindingType = "threshold_lt"
+            custom string lapras:id = "ir-1"
+            custom string lapras:kind = "ir"
+            custom string lapras:label = "Ir 1"
+            custom string lapras:missingPolicy = "unknown"
+            custom string lapras:sourceKey = "infrared_1_cm"
+            custom string lapras:thresholdKey = "infrared_1_threshold_cm"
+            custom string lapras:thresholdSourceKey = "infrared_1_threshold_cm"
+            color3f[] primvars:displayColor = [(0.95686275, 0.44705883, 0.7137255)]
+            double radius = 0.05
+            double3 xformOp:translate = (4.82, 1.5, 4.08)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "ir_ir_2"
+        {
+            custom string lapras:attrKey = "infrared_2_cm"
+            custom string lapras:bindingType = "threshold_lt"
+            custom string lapras:id = "ir-2"
+            custom string lapras:kind = "ir"
+            custom string lapras:label = "Ir 2"
+            custom string lapras:missingPolicy = "unknown"
+            custom string lapras:sourceKey = "infrared_2_cm"
+            custom string lapras:thresholdKey = "infrared_2_threshold_cm"
+            custom string lapras:thresholdSourceKey = "infrared_2_threshold_cm"
+            color3f[] primvars:displayColor = [(0.95686275, 0.44705883, 0.7137255)]
+            double radius = 0.05
+            double3 xformOp:translate = (4.82, 1.5, 3.48)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "ir_ir_3"
+        {
+            custom string lapras:attrKey = "infrared_3_cm"
+            custom string lapras:bindingType = "threshold_lt"
+            custom string lapras:id = "ir-3"
+            custom string lapras:kind = "ir"
+            custom string lapras:label = "Ir 3"
+            custom string lapras:missingPolicy = "unknown"
+            custom string lapras:sourceKey = "infrared_3_cm"
+            custom string lapras:thresholdKey = "infrared_3_threshold_cm"
+            custom string lapras:thresholdSourceKey = "infrared_3_threshold_cm"
+            color3f[] primvars:displayColor = [(0.95686275, 0.44705883, 0.7137255)]
+            double radius = 0.05
+            double3 xformOp:translate = (4.82, 1.5, 2.28)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "ir_ir_4"
+        {
+            custom string lapras:attrKey = "infrared_4_cm"
+            custom string lapras:bindingType = "threshold_lt"
+            custom string lapras:id = "ir-4"
+            custom string lapras:kind = "ir"
+            custom string lapras:label = "Ir 4"
+            custom string lapras:missingPolicy = "unknown"
+            custom string lapras:sourceKey = "infrared_4_cm"
+            custom string lapras:thresholdKey = "infrared_4_threshold_cm"
+            custom string lapras:thresholdSourceKey = "infrared_4_threshold_cm"
+            color3f[] primvars:displayColor = [(0.95686275, 0.44705883, 0.7137255)]
+            double radius = 0.05
+            double3 xformOp:translate = (4.82, 1.5, 1.68)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "mot_mot_1"
+        {
+            custom string lapras:attrKey = "motion_status"
+            custom string lapras:bindingType = "binary"
+            custom string lapras:id = "mot-1"
+            custom string lapras:kind = "mot"
+            custom string lapras:label = "Mot 1"
+            custom string lapras:missingPolicy = "unknown"
+            custom string lapras:sourceKey = "motion_status"
+            color3f[] primvars:displayColor = [(0.91764706, 0.7019608, 0.03137255)]
+            double radius = 0.06
+            double3 xformOp:translate = (4.82, 2.74, 0.42)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "mot_mot_2"
+        {
+            custom string lapras:attrKey = "motion_status"
+            custom string lapras:bindingType = "binary"
+            custom string lapras:id = "mot-2"
+            custom string lapras:kind = "mot"
+            custom string lapras:label = "Mot 2"
+            custom string lapras:missingPolicy = "unknown"
+            custom string lapras:sourceKey = "motion_status"
+            color3f[] primvars:displayColor = [(0.91764706, 0.7019608, 0.03137255)]
+            double radius = 0.06
+            double3 xformOp:translate = (0.18, 2.74, 1.5)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "mot_mot_3"
+        {
+            custom string lapras:attrKey = "motion_status"
+            custom string lapras:bindingType = "binary"
+            custom string lapras:id = "mot-3"
+            custom string lapras:kind = "mot"
+            custom string lapras:label = "Mot 3"
+            custom string lapras:missingPolicy = "unknown"
+            custom string lapras:sourceKey = "motion_status"
+            color3f[] primvars:displayColor = [(0.91764706, 0.7019608, 0.03137255)]
+            double radius = 0.06
+            double3 xformOp:translate = (0.18, 2.74, 2.7)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "mot_mot_4"
+        {
+            custom string lapras:attrKey = "motion_status"
+            custom string lapras:bindingType = "binary"
+            custom string lapras:id = "mot-4"
+            custom string lapras:kind = "mot"
+            custom string lapras:label = "Mot 4"
+            custom string lapras:missingPolicy = "unknown"
+            custom string lapras:sourceKey = "motion_status"
+            color3f[] primvars:displayColor = [(0.91764706, 0.7019608, 0.03137255)]
+            double radius = 0.06
+            double3 xformOp:translate = (0.18, 2.74, 3.9)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "mot_mot_5"
+        {
+            custom string lapras:attrKey = "motion_status"
+            custom string lapras:bindingType = "binary"
+            custom string lapras:id = "mot-5"
+            custom string lapras:kind = "mot"
+            custom string lapras:label = "Mot 5"
+            custom string lapras:missingPolicy = "unknown"
+            custom string lapras:sourceKey = "motion_status"
+            color3f[] primvars:displayColor = [(0.91764706, 0.7019608, 0.03137255)]
+            double radius = 0.06
+            double3 xformOp:translate = (3.9, 2.74, 1.68)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "mot_mot_6"
+        {
+            custom string lapras:attrKey = "motion_status"
+            custom string lapras:bindingType = "binary"
+            custom string lapras:id = "mot-6"
+            custom string lapras:kind = "mot"
+            custom string lapras:label = "Mot 6"
+            custom string lapras:missingPolicy = "unknown"
+            custom string lapras:sourceKey = "motion_status"
+            color3f[] primvars:displayColor = [(0.91764706, 0.7019608, 0.03137255)]
+            double radius = 0.06
+            double3 xformOp:translate = (3.9, 2.74, 2.88)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "mot_mot_7"
+        {
+            custom string lapras:attrKey = "motion_status"
+            custom string lapras:bindingType = "binary"
+            custom string lapras:id = "mot-7"
+            custom string lapras:kind = "mot"
+            custom string lapras:label = "Mot 7"
+            custom string lapras:missingPolicy = "unknown"
+            custom string lapras:sourceKey = "motion_status"
+            color3f[] primvars:displayColor = [(0.91764706, 0.7019608, 0.03137255)]
+            double radius = 0.06
+            double3 xformOp:translate = (3.9, 2.74, 4.08)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "mot_mot_8"
+        {
+            custom string lapras:attrKey = "motion_status"
+            custom string lapras:bindingType = "binary"
+            custom string lapras:id = "mot-8"
+            custom string lapras:kind = "mot"
+            custom string lapras:label = "Mot 8"
+            custom string lapras:missingPolicy = "unknown"
+            custom string lapras:sourceKey = "motion_status"
+            color3f[] primvars:displayColor = [(0.91764706, 0.7019608, 0.03137255)]
+            double radius = 0.06
+            double3 xformOp:translate = (0.18, 2.74, 5.7)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "mot_mot_9"
+        {
+            custom string lapras:attrKey = "motion_status"
+            custom string lapras:bindingType = "binary"
+            custom string lapras:id = "mot-9"
+            custom string lapras:kind = "mot"
+            custom string lapras:label = "Mot 9"
+            custom string lapras:missingPolicy = "unknown"
+            custom string lapras:sourceKey = "motion_status"
+            color3f[] primvars:displayColor = [(0.91764706, 0.7019608, 0.03137255)]
+            double radius = 0.06
+            double3 xformOp:translate = (1.25, 2.74, 5.82)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "mot_mot_10"
+        {
+            custom string lapras:attrKey = "motion_status"
+            custom string lapras:bindingType = "binary"
+            custom string lapras:id = "mot-10"
+            custom string lapras:kind = "mot"
+            custom string lapras:label = "Mot 10"
+            custom string lapras:missingPolicy = "unknown"
+            custom string lapras:sourceKey = "motion_status"
+            color3f[] primvars:displayColor = [(0.91764706, 0.7019608, 0.03137255)]
+            double radius = 0.06
+            double3 xformOp:translate = (3.25, 2.74, 5.82)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+}
+

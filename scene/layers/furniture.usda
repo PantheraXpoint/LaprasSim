@@ -1,0 +1,381 @@
+#usda 1.0
+(
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "World"
+{
+    def Xform "Furniture"
+    {
+        def Xform "_Prototypes"
+        {
+            def Xform "Chair"
+            {
+                def Cube "Seat"
+                {
+                    custom rel material:binding = </World/Materials/chair_seat>
+                    double size = 1
+                    float3 xformOp:scale = (0.45, 0.05, 0.45)
+                    double3 xformOp:translate = (0, 0.45, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "Back"
+                {
+                    custom rel material:binding = </World/Materials/chair_seat>
+                    double size = 1
+                    float3 xformOp:scale = (0.45, 0.55, 0.05)
+                    double3 xformOp:translate = (0, 0.75, -0.2)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cylinder "Leg_0"
+                {
+                    uniform token axis = "Y"
+                    double height = 0.42
+                    custom rel material:binding = </World/Materials/chair_leg>
+                    double radius = 0.025
+                    double3 xformOp:translate = (-0.18, 0.21, -0.18)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "Leg_1"
+                {
+                    uniform token axis = "Y"
+                    double height = 0.42
+                    custom rel material:binding = </World/Materials/chair_leg>
+                    double radius = 0.025
+                    double3 xformOp:translate = (0.18, 0.21, -0.18)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "Leg_2"
+                {
+                    uniform token axis = "Y"
+                    double height = 0.42
+                    custom rel material:binding = </World/Materials/chair_leg>
+                    double radius = 0.025
+                    double3 xformOp:translate = (-0.18, 0.21, 0.18)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "Leg_3"
+                {
+                    uniform token axis = "Y"
+                    double height = 0.42
+                    custom rel material:binding = </World/Materials/chair_leg>
+                    double radius = 0.025
+                    double3 xformOp:translate = (0.18, 0.21, 0.18)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+            }
+
+            def Xform "AC"
+            {
+                def Cube "Body"
+                {
+                    custom rel material:binding = </World/Materials/ac_idle>
+                    double size = 1
+                    float3 xformOp:scale = (0.75, 0.16, 0.55)
+                    double3 xformOp:translate = (0, 0.03, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "Base"
+                {
+                    custom rel material:binding = </World/Materials/ac_idle>
+                    double size = 1
+                    float3 xformOp:scale = (0.7, 0.06, 0.5)
+                    double3 xformOp:translate = (0, -0.08, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "Slat_0"
+                {
+                    custom rel material:binding = </World/Materials/ac_grille>
+                    double size = 1
+                    float3 xformOp:scale = (0.65, 0.01, 0.006)
+                    double3 xformOp:translate = (0, -0.04, 0.28)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "Slat_1"
+                {
+                    custom rel material:binding = </World/Materials/ac_grille>
+                    double size = 1
+                    float3 xformOp:scale = (0.65, 0.01, 0.006)
+                    double3 xformOp:translate = (0, -0.018, 0.28)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "Slat_2"
+                {
+                    custom rel material:binding = </World/Materials/ac_grille>
+                    double size = 1
+                    float3 xformOp:scale = (0.65, 0.01, 0.006)
+                    double3 xformOp:translate = (0, 0.004, 0.28)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "Slat_3"
+                {
+                    custom rel material:binding = </World/Materials/ac_grille>
+                    double size = 1
+                    float3 xformOp:scale = (0.65, 0.01, 0.006)
+                    double3 xformOp:translate = (0, 0.026, 0.28)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Xform "VentFlap"
+                {
+                    float xformOp:rotateX = -30
+                    double3 xformOp:translate = (0, -0.095, 0.255)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateX"]
+
+                    def Cube "Plate"
+                    {
+                        custom rel material:binding = </World/Materials/ac_vent>
+                        double size = 1
+                        float3 xformOp:scale = (0.65, 0.005, 0.07)
+                        double3 xformOp:translate = (0, 0, 0)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                    }
+                }
+            }
+        }
+
+        def Xform "tv_tv_1"
+        {
+            custom string lapras:id = "tv-1"
+            custom string lapras:kind = "tv"
+            custom string lapras:label = "TV"
+
+            def Cube "Body"
+            {
+                custom rel material:binding = </World/Materials/tv_body>
+                double size = 1
+                float3 xformOp:scale = (1.85, 1.05, 0.07)
+                double3 xformOp:translate = (2.5, 1.35, 0.18)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+        }
+
+        def Xform "table_table_1"
+        {
+            custom string lapras:kind = "table"
+            custom string lapras:label = "Meeting Table"
+
+            def Cube "Top"
+            {
+                custom rel material:binding = </World/Materials/table_top>
+                double size = 1
+                float3 xformOp:scale = (1.5, 0.08, 3)
+                double3 xformOp:translate = (2.4, 0.74, 2.7)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Leg_0"
+            {
+                custom rel material:binding = </World/Materials/table_leg>
+                double size = 1
+                float3 xformOp:scale = (0.06, 0.74, 0.06)
+                double3 xformOp:translate = (1.71, 0.37, 1.2600000000000002)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Leg_1"
+            {
+                custom rel material:binding = </World/Materials/table_leg>
+                double size = 1
+                float3 xformOp:scale = (0.06, 0.74, 0.06)
+                double3 xformOp:translate = (3.09, 0.37, 1.2600000000000002)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Leg_2"
+            {
+                custom rel material:binding = </World/Materials/table_leg>
+                double size = 1
+                float3 xformOp:scale = (0.06, 0.74, 0.06)
+                double3 xformOp:translate = (1.71, 0.37, 4.140000000000001)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Leg_3"
+            {
+                custom rel material:binding = </World/Materials/table_leg>
+                double size = 1
+                float3 xformOp:scale = (0.06, 0.74, 0.06)
+                double3 xformOp:translate = (3.09, 0.37, 4.140000000000001)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+        }
+
+        def Xform "ac_ac_1" (
+            prepend references = </World/Furniture/_Prototypes/AC>
+        )
+        {
+            custom string lapras:id = "ac-1"
+            custom string lapras:kind = "ac"
+            custom string lapras:label = "AC 1"
+            double3 xformOp:translate = (2.5, 2.62, 1.68)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "ac_ac_2" (
+            prepend references = </World/Furniture/_Prototypes/AC>
+        )
+        {
+            custom string lapras:id = "ac-2"
+            custom string lapras:kind = "ac"
+            custom string lapras:label = "AC 2"
+            double3 xformOp:translate = (2.5, 2.62, 3.48)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "chair_chair_1" (
+            prepend references = </World/Furniture/_Prototypes/Chair>
+        )
+        {
+            custom string lapras:activityKey = "activity_s1a"
+            custom string lapras:id = "chair-1"
+            custom string lapras:kind = "chair"
+            custom string lapras:label = "Chair 1"
+            float xformOp:rotateY = 90
+            double3 xformOp:translate = (1.25, 0, 1.5)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY"]
+        }
+
+        def Xform "chair_chair_2" (
+            prepend references = </World/Furniture/_Prototypes/Chair>
+        )
+        {
+            custom string lapras:activityKey = "activity_s2a"
+            custom string lapras:id = "chair-2"
+            custom string lapras:kind = "chair"
+            custom string lapras:label = "Chair 2"
+            float xformOp:rotateY = 90
+            double3 xformOp:translate = (1.25, 0, 2.0999999999999996)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY"]
+        }
+
+        def Xform "chair_chair_3" (
+            prepend references = </World/Furniture/_Prototypes/Chair>
+        )
+        {
+            custom string lapras:activityKey = "activity_s3a"
+            custom string lapras:id = "chair-3"
+            custom string lapras:kind = "chair"
+            custom string lapras:label = "Chair 3"
+            float xformOp:rotateY = 90
+            double3 xformOp:translate = (1.25, 0, 2.7)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY"]
+        }
+
+        def Xform "chair_chair_4" (
+            prepend references = </World/Furniture/_Prototypes/Chair>
+        )
+        {
+            custom string lapras:activityKey = "activity_s4a"
+            custom string lapras:id = "chair-4"
+            custom string lapras:kind = "chair"
+            custom string lapras:label = "Chair 4"
+            float xformOp:rotateY = 90
+            double3 xformOp:translate = (1.25, 0, 3.3000000000000003)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY"]
+        }
+
+        def Xform "chair_chair_5" (
+            prepend references = </World/Furniture/_Prototypes/Chair>
+        )
+        {
+            custom string lapras:activityKey = "activity_s5a"
+            custom string lapras:id = "chair-5"
+            custom string lapras:kind = "chair"
+            custom string lapras:label = "Chair 5"
+            float xformOp:rotateY = 90
+            double3 xformOp:translate = (1.25, 0, 3.9000000000000004)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY"]
+        }
+
+        def Xform "chair_chair_6" (
+            prepend references = </World/Furniture/_Prototypes/Chair>
+        )
+        {
+            custom string lapras:activityKey = "activity_s6a"
+            custom string lapras:id = "chair-6"
+            custom string lapras:kind = "chair"
+            custom string lapras:label = "Chair 6"
+            float xformOp:rotateY = -90
+            double3 xformOp:translate = (3.5, 0, 4.08)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY"]
+        }
+
+        def Xform "chair_chair_7" (
+            prepend references = </World/Furniture/_Prototypes/Chair>
+        )
+        {
+            custom string lapras:activityKey = "activity_s7a"
+            custom string lapras:id = "chair-7"
+            custom string lapras:kind = "chair"
+            custom string lapras:label = "Chair 7"
+            float xformOp:rotateY = -90
+            double3 xformOp:translate = (3.5, 0, 1.6800000000000002)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY"]
+        }
+
+        def Xform "chair_chair_8" (
+            prepend references = </World/Furniture/_Prototypes/Chair>
+        )
+        {
+            custom string lapras:activityKey = "activity_s8a"
+            custom string lapras:id = "chair-8"
+            custom string lapras:kind = "chair"
+            custom string lapras:label = "Chair 8"
+            float xformOp:rotateY = -90
+            double3 xformOp:translate = (3.5, 0, 2.2800000000000002)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY"]
+        }
+
+        def Xform "chair_chair_9" (
+            prepend references = </World/Furniture/_Prototypes/Chair>
+        )
+        {
+            custom string lapras:activityKey = "activity_s9a"
+            custom string lapras:id = "chair-9"
+            custom string lapras:kind = "chair"
+            custom string lapras:label = "Chair 9"
+            float xformOp:rotateY = -90
+            double3 xformOp:translate = (3.5, 0, 2.88)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY"]
+        }
+
+        def Xform "chair_chair_10" (
+            prepend references = </World/Furniture/_Prototypes/Chair>
+        )
+        {
+            custom string lapras:activityKey = "activity_s10a"
+            custom string lapras:id = "chair-10"
+            custom string lapras:kind = "chair"
+            custom string lapras:label = "Chair 10"
+            float xformOp:rotateY = -90
+            double3 xformOp:translate = (3.5, 0, 3.4799999999999995)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY"]
+        }
+
+        def Xform "chair_chair_11" (
+            prepend references = </World/Furniture/_Prototypes/Chair>
+        )
+        {
+            custom string lapras:activityKey = "activity_s11a"
+            custom string lapras:id = "chair-11"
+            custom string lapras:kind = "chair"
+            custom string lapras:label = "Chair 11"
+            float xformOp:rotateY = 180
+            double3 xformOp:translate = (2.5, 0, 4.800000000000001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY"]
+        }
+    }
+}
+

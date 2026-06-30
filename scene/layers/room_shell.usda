@@ -1,0 +1,140 @@
+#usda 1.0
+(
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "World"
+{
+    def Xform "Room"
+    {
+        def Cube "Floor"
+        {
+            custom rel material:binding = </World/Materials/floor>
+            double size = 1
+            float3 xformOp:scale = (5, 0.02, 6)
+            double3 xformOp:translate = (2.5, -0.01, 3)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Ceiling"
+        {
+            custom rel material:binding = </World/Materials/ceiling>
+            double size = 1
+            float3 xformOp:scale = (5, 0.02, 6)
+            double3 xformOp:translate = (2.5, 2.8099999999999996, 3)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Xform "Walls"
+        {
+            def Xform "wall_back"
+            {
+                def Cube "Seg_0"
+                {
+                    custom rel material:binding = </World/Materials/wall>
+                    double size = 1
+                    float3 xformOp:scale = (5, 2.8, 0.12)
+                    double3 xformOp:translate = (2.5, 1.4, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+            }
+
+            def Xform "wall_left"
+            {
+                custom string lapras:windowSensorKey = "light_1"
+
+                def Cube "Seg_0"
+                {
+                    custom rel material:binding = </World/Materials/wall>
+                    double size = 1
+                    float3 xformOp:scale = (0.12, 2.8, 2.22)
+                    double3 xformOp:translate = (0, 1.4, 1.11)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "Seg_1"
+                {
+                    custom rel material:binding = </World/Materials/wall>
+                    double size = 1
+                    float3 xformOp:scale = (0.12, 0.75, 0.96)
+                    double3 xformOp:translate = (0, 0.375, 2.7)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "Seg_2"
+                {
+                    custom rel material:binding = </World/Materials/wall>
+                    double size = 1
+                    float3 xformOp:scale = (0.12, 0.75, 0.96)
+                    double3 xformOp:translate = (0, 2.425, 2.7)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "Window_3"
+                {
+                    custom rel material:binding = </World/Materials/glass>
+                    double size = 1
+                    float3 xformOp:scale = (0.036, 1.3, 0.96)
+                    double3 xformOp:translate = (0, 1.4, 2.7)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "Seg_4"
+                {
+                    custom rel material:binding = </World/Materials/wall>
+                    double size = 1
+                    float3 xformOp:scale = (0.12, 2.8, 2.82)
+                    double3 xformOp:translate = (0, 1.4, 4.59)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+            }
+
+            def Xform "wall_right"
+            {
+                def Cube "Seg_0"
+                {
+                    custom rel material:binding = </World/Materials/wall>
+                    double size = 1
+                    float3 xformOp:scale = (0.12, 2.8, 6)
+                    double3 xformOp:translate = (5, 1.4, 3)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+            }
+
+            def Xform "wall_front"
+            {
+                custom float lapras:doorOpenAngle = 90
+                custom string lapras:doorSensorKey = "door_status"
+
+                def Cube "Seg_0"
+                {
+                    custom rel material:binding = </World/Materials/wall>
+                    double size = 1
+                    float3 xformOp:scale = (4.075, 2.8, 0.12)
+                    double3 xformOp:translate = (2.0375, 1.4, 6)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "Seg_1"
+                {
+                    custom rel material:binding = </World/Materials/wall>
+                    double size = 1
+                    float3 xformOp:scale = (0.85, 0.8, 0.12)
+                    double3 xformOp:translate = (4.5, 2.4, 6)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "Seg_2"
+                {
+                    custom rel material:binding = </World/Materials/wall>
+                    double size = 1
+                    float3 xformOp:scale = (0.075, 2.8, 0.12)
+                    double3 xformOp:translate = (4.9625, 1.4, 6)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+            }
+        }
+    }
+}
+
