@@ -2,7 +2,7 @@
 (
     defaultPrim = "World"
     metersPerUnit = 1
-    upAxis = "Y"
+    upAxis = "Z"
 )
 
 def Xform "World"
@@ -15,12 +15,14 @@ def Xform "World"
 
     def Xform "Room"
     {
-        def Cube "Floor"
+        def Cube "Floor" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
         {
             color3f[] primvars:displayColor = [(0.89411765, 0.9137255, 0.9411765)]
             double size = 1
-            float3 xformOp:scale = (5, 0.02, 6)
-            double3 xformOp:translate = (2.5, -0.01, 3)
+            float3 xformOp:scale = (5, 6, 0.02)
+            double3 xformOp:translate = (2.5, 3, -0.01)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
         }
 
@@ -28,42 +30,50 @@ def Xform "World"
         {
             def Xform "wall_back"
             {
-                def Cube "Seg_0"
+                def Cube "Seg_0" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                )
                 {
                     color3f[] primvars:displayColor = [(0.8352941, 0.8666667, 0.9098039)]
                     double size = 1
-                    float3 xformOp:scale = (5, 2.8, 0.12)
-                    double3 xformOp:translate = (2.5, 1.4, 0)
+                    float3 xformOp:scale = (5, 0.12, 2.8)
+                    double3 xformOp:translate = (2.5, 0, 1.4)
                     uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
                 }
             }
 
             def Xform "wall_left"
             {
-                def Cube "Seg_0"
+                def Cube "Seg_0" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                )
                 {
                     color3f[] primvars:displayColor = [(0.8352941, 0.8666667, 0.9098039)]
                     double size = 1
-                    float3 xformOp:scale = (0.12, 2.8, 2.22)
-                    double3 xformOp:translate = (0, 1.4, 1.11)
+                    float3 xformOp:scale = (0.12, 2.22, 2.8)
+                    double3 xformOp:translate = (0, 1.11, 1.4)
                     uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
                 }
 
-                def Cube "Seg_1"
+                def Cube "Seg_1" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                )
                 {
                     color3f[] primvars:displayColor = [(0.8352941, 0.8666667, 0.9098039)]
                     double size = 1
-                    float3 xformOp:scale = (0.12, 0.75, 0.96)
-                    double3 xformOp:translate = (0, 0.375, 2.7)
+                    float3 xformOp:scale = (0.12, 0.96, 0.75)
+                    double3 xformOp:translate = (0, 2.7, 0.375)
                     uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
                 }
 
-                def Cube "Seg_2"
+                def Cube "Seg_2" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                )
                 {
                     color3f[] primvars:displayColor = [(0.8352941, 0.8666667, 0.9098039)]
                     double size = 1
-                    float3 xformOp:scale = (0.12, 0.75, 0.96)
-                    double3 xformOp:translate = (0, 2.425, 2.7)
+                    float3 xformOp:scale = (0.12, 0.96, 0.75)
+                    double3 xformOp:translate = (0, 2.7, 2.425)
                     uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
                 }
 
@@ -71,29 +81,33 @@ def Xform "World"
                 {
                     color3f[] primvars:displayColor = [(0.65882355, 0.83137256, 0.9411765)]
                     double size = 1
-                    float3 xformOp:scale = (0.036, 1.3, 0.96)
-                    double3 xformOp:translate = (0, 1.4, 2.7)
+                    float3 xformOp:scale = (0.036, 0.96, 1.3)
+                    double3 xformOp:translate = (0, 2.7, 1.4)
                     uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
                 }
 
-                def Cube "Seg_4"
+                def Cube "Seg_4" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                )
                 {
                     color3f[] primvars:displayColor = [(0.8352941, 0.8666667, 0.9098039)]
                     double size = 1
-                    float3 xformOp:scale = (0.12, 2.8, 2.82)
-                    double3 xformOp:translate = (0, 1.4, 4.59)
+                    float3 xformOp:scale = (0.12, 2.82, 2.8)
+                    double3 xformOp:translate = (0, 4.59, 1.4)
                     uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
                 }
             }
 
             def Xform "wall_right"
             {
-                def Cube "Seg_0"
+                def Cube "Seg_0" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                )
                 {
                     color3f[] primvars:displayColor = [(0.8352941, 0.8666667, 0.9098039)]
                     double size = 1
-                    float3 xformOp:scale = (0.12, 2.8, 6)
-                    double3 xformOp:translate = (5, 1.4, 3)
+                    float3 xformOp:scale = (0.12, 6, 2.8)
+                    double3 xformOp:translate = (5, 3, 1.4)
                     uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
                 }
             }
@@ -103,34 +117,46 @@ def Xform "World"
                 custom float lapras:doorOpenAngle = 90
                 custom string lapras:doorSensorKey = "door_status"
 
-                def Cube "Seg_0"
+                def Cube "Seg_0" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                )
                 {
                     color3f[] primvars:displayColor = [(0.8352941, 0.8666667, 0.9098039)]
                     double size = 1
-                    float3 xformOp:scale = (4.075, 2.8, 0.12)
-                    double3 xformOp:translate = (2.0375, 1.4, 6)
+                    float3 xformOp:scale = (4.075, 0.12, 2.8)
+                    double3 xformOp:translate = (2.0375, 6, 1.4)
                     uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
                 }
 
-                def Cube "Seg_1"
+                def Cube "Seg_1" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                )
                 {
                     color3f[] primvars:displayColor = [(0.8352941, 0.8666667, 0.9098039)]
                     double size = 1
-                    float3 xformOp:scale = (0.85, 0.8, 0.12)
-                    double3 xformOp:translate = (4.5, 2.4, 6)
+                    float3 xformOp:scale = (0.85, 0.12, 0.8)
+                    double3 xformOp:translate = (4.5, 6, 2.4)
                     uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
                 }
 
-                def Cube "Seg_2"
+                def Cube "Seg_2" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                )
                 {
                     color3f[] primvars:displayColor = [(0.8352941, 0.8666667, 0.9098039)]
                     double size = 1
-                    float3 xformOp:scale = (0.075, 2.8, 0.12)
-                    double3 xformOp:translate = (4.9625, 1.4, 6)
+                    float3 xformOp:scale = (0.075, 0.12, 2.8)
+                    double3 xformOp:translate = (4.9625, 6, 1.4)
                     uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
                 }
             }
         }
+    }
+
+    def PhysicsScene "PhysicsScene"
+    {
+        vector3f physics:gravityDirection = (0, 0, -1)
+        float physics:gravityMagnitude = 9.81
     }
 
     def Xform "Lights"
@@ -146,9 +172,30 @@ def Xform "World"
             float inputs:angle = 1
             color3f inputs:color = (1, 0.97, 0.94)
             float inputs:intensity = 3000
-            float3 xformOp:rotateXYZ = (-55, 30, 0)
+            float3 xformOp:rotateXYZ = (-60, 0, 30)
             uniform token[] xformOpOrder = ["xformOp:rotateXYZ"]
         }
+    }
+
+    def Camera "Camera"
+    {
+        float2 clippingRange = (0.05, 100)
+        float focalLength = 18
+        float horizontalAperture = 36
+        float verticalAperture = 24
+        float xformOp:rotateX = 90
+        double3 xformOp:translate = (2.5, 0.6, 1.6)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateX"]
+    }
+
+    def Xform "Radar"
+    {
+        custom float3 lapras:aimDir = (-1, 0, 0)
+        custom float lapras:mountHeight = 1.5
+        custom string lapras:role = "radar_mount"
+        custom string lapras:wall = "right"
+        double3 xformOp:translate = (4.9, 3, 1.5)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
     }
 
     def Xform "Furniture"
@@ -163,8 +210,8 @@ def Xform "World"
             {
                 color3f[] primvars:displayColor = [(0.1764706, 0.21568628, 0.28235295)]
                 double size = 1
-                float3 xformOp:scale = (1.85, 1.05, 0.07)
-                double3 xformOp:translate = (2.5, 1.35, 0.18)
+                float3 xformOp:scale = (1.85, 0.07, 1.05)
+                double3 xformOp:translate = (2.5, 0.18, 1.35)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
         }
@@ -179,8 +226,8 @@ def Xform "World"
             {
                 color3f[] primvars:displayColor = [(0.2627451, 0.7137255, 0.9411765)]
                 double size = 1
-                float3 xformOp:scale = (0.75, 0.22, 0.55)
-                double3 xformOp:translate = (2.5, 2.62, 1.68)
+                float3 xformOp:scale = (0.75, 0.55, 0.22)
+                double3 xformOp:translate = (2.5, 1.68, 2.62)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
         }
@@ -195,8 +242,8 @@ def Xform "World"
             {
                 color3f[] primvars:displayColor = [(0.2627451, 0.7137255, 0.9411765)]
                 double size = 1
-                float3 xformOp:scale = (0.75, 0.22, 0.55)
-                double3 xformOp:translate = (2.5, 2.62, 3.48)
+                float3 xformOp:scale = (0.75, 0.55, 0.22)
+                double3 xformOp:translate = (2.5, 3.48, 2.62)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
         }
@@ -210,8 +257,8 @@ def Xform "World"
             {
                 color3f[] primvars:displayColor = [(0.54509807, 0.41960785, 0.2901961)]
                 double size = 1
-                float3 xformOp:scale = (1.5, 0.08, 3)
-                double3 xformOp:translate = (2.4, 0.74, 2.7)
+                float3 xformOp:scale = (1.5, 3, 0.08)
+                double3 xformOp:translate = (2.4, 2.7, 0.74)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
 
@@ -219,8 +266,8 @@ def Xform "World"
             {
                 color3f[] primvars:displayColor = [(0.21568628, 0.25490198, 0.31764707)]
                 double size = 1
-                float3 xformOp:scale = (0.06, 0.74, 0.06)
-                double3 xformOp:translate = (1.71, 0.37, 1.2600000000000002)
+                float3 xformOp:scale = (0.06, 0.06, 0.74)
+                double3 xformOp:translate = (1.71, 1.2600000000000002, 0.37)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
 
@@ -228,8 +275,8 @@ def Xform "World"
             {
                 color3f[] primvars:displayColor = [(0.21568628, 0.25490198, 0.31764707)]
                 double size = 1
-                float3 xformOp:scale = (0.06, 0.74, 0.06)
-                double3 xformOp:translate = (3.09, 0.37, 1.2600000000000002)
+                float3 xformOp:scale = (0.06, 0.06, 0.74)
+                double3 xformOp:translate = (3.09, 1.2600000000000002, 0.37)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
 
@@ -237,8 +284,8 @@ def Xform "World"
             {
                 color3f[] primvars:displayColor = [(0.21568628, 0.25490198, 0.31764707)]
                 double size = 1
-                float3 xformOp:scale = (0.06, 0.74, 0.06)
-                double3 xformOp:translate = (1.71, 0.37, 4.140000000000001)
+                float3 xformOp:scale = (0.06, 0.06, 0.74)
+                double3 xformOp:translate = (1.71, 4.140000000000001, 0.37)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
 
@@ -246,8 +293,8 @@ def Xform "World"
             {
                 color3f[] primvars:displayColor = [(0.21568628, 0.25490198, 0.31764707)]
                 double size = 1
-                float3 xformOp:scale = (0.06, 0.74, 0.06)
-                double3 xformOp:translate = (3.09, 0.37, 4.140000000000001)
+                float3 xformOp:scale = (0.06, 0.06, 0.74)
+                double3 xformOp:translate = (3.09, 4.140000000000001, 0.37)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
         }
@@ -257,16 +304,16 @@ def Xform "World"
             custom string lapras:activityKey = "activity_s1a"
             custom string lapras:kind = "chair"
             custom string lapras:label = "Chair 1"
-            float xformOp:rotateY = 0
-            double3 xformOp:translate = (1.25, 0, 1.5)
-            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY"]
+            float xformOp:rotateZ = 0
+            double3 xformOp:translate = (1.25, 1.5, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
 
             def Cube "Seat"
             {
                 color3f[] primvars:displayColor = [(0.41960785, 0.44705883, 0.5019608)]
                 double size = 1
-                float3 xformOp:scale = (0.45, 0.05, 0.45)
-                double3 xformOp:translate = (0, 0.45, 0)
+                float3 xformOp:scale = (0.45, 0.45, 0.05)
+                double3 xformOp:translate = (0, 0, 0.45)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
 
@@ -274,8 +321,8 @@ def Xform "World"
             {
                 color3f[] primvars:displayColor = [(0.41960785, 0.44705883, 0.5019608)]
                 double size = 1
-                float3 xformOp:scale = (0.45, 0.55, 0.05)
-                double3 xformOp:translate = (0, 0.75, -0.2)
+                float3 xformOp:scale = (0.45, 0.05, 0.55)
+                double3 xformOp:translate = (0, -0.2, 0.75)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
         }
@@ -285,16 +332,16 @@ def Xform "World"
             custom string lapras:activityKey = "activity_s2a"
             custom string lapras:kind = "chair"
             custom string lapras:label = "Chair 2"
-            float xformOp:rotateY = 90
-            double3 xformOp:translate = (1.25, 0, 2.0999999999999996)
-            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY"]
+            float xformOp:rotateZ = -90
+            double3 xformOp:translate = (1.25, 2.0999999999999996, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
 
             def Cube "Seat"
             {
                 color3f[] primvars:displayColor = [(0.41960785, 0.44705883, 0.5019608)]
                 double size = 1
-                float3 xformOp:scale = (0.45, 0.05, 0.45)
-                double3 xformOp:translate = (0, 0.45, 0)
+                float3 xformOp:scale = (0.45, 0.45, 0.05)
+                double3 xformOp:translate = (0, 0, 0.45)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
 
@@ -302,8 +349,8 @@ def Xform "World"
             {
                 color3f[] primvars:displayColor = [(0.41960785, 0.44705883, 0.5019608)]
                 double size = 1
-                float3 xformOp:scale = (0.45, 0.55, 0.05)
-                double3 xformOp:translate = (0, 0.75, -0.2)
+                float3 xformOp:scale = (0.45, 0.05, 0.55)
+                double3 xformOp:translate = (0, -0.2, 0.75)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
         }
@@ -313,16 +360,16 @@ def Xform "World"
             custom string lapras:activityKey = "activity_s3a"
             custom string lapras:kind = "chair"
             custom string lapras:label = "Chair 3"
-            float xformOp:rotateY = 90
-            double3 xformOp:translate = (1.25, 0, 2.7)
-            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY"]
+            float xformOp:rotateZ = -90
+            double3 xformOp:translate = (1.25, 2.7, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
 
             def Cube "Seat"
             {
                 color3f[] primvars:displayColor = [(0.41960785, 0.44705883, 0.5019608)]
                 double size = 1
-                float3 xformOp:scale = (0.45, 0.05, 0.45)
-                double3 xformOp:translate = (0, 0.45, 0)
+                float3 xformOp:scale = (0.45, 0.45, 0.05)
+                double3 xformOp:translate = (0, 0, 0.45)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
 
@@ -330,8 +377,8 @@ def Xform "World"
             {
                 color3f[] primvars:displayColor = [(0.41960785, 0.44705883, 0.5019608)]
                 double size = 1
-                float3 xformOp:scale = (0.45, 0.55, 0.05)
-                double3 xformOp:translate = (0, 0.75, -0.2)
+                float3 xformOp:scale = (0.45, 0.05, 0.55)
+                double3 xformOp:translate = (0, -0.2, 0.75)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
         }
@@ -341,16 +388,16 @@ def Xform "World"
             custom string lapras:activityKey = "activity_s4a"
             custom string lapras:kind = "chair"
             custom string lapras:label = "Chair 4"
-            float xformOp:rotateY = 90
-            double3 xformOp:translate = (1.25, 0, 3.3000000000000003)
-            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY"]
+            float xformOp:rotateZ = -90
+            double3 xformOp:translate = (1.25, 3.3000000000000003, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
 
             def Cube "Seat"
             {
                 color3f[] primvars:displayColor = [(0.41960785, 0.44705883, 0.5019608)]
                 double size = 1
-                float3 xformOp:scale = (0.45, 0.05, 0.45)
-                double3 xformOp:translate = (0, 0.45, 0)
+                float3 xformOp:scale = (0.45, 0.45, 0.05)
+                double3 xformOp:translate = (0, 0, 0.45)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
 
@@ -358,8 +405,8 @@ def Xform "World"
             {
                 color3f[] primvars:displayColor = [(0.41960785, 0.44705883, 0.5019608)]
                 double size = 1
-                float3 xformOp:scale = (0.45, 0.55, 0.05)
-                double3 xformOp:translate = (0, 0.75, -0.2)
+                float3 xformOp:scale = (0.45, 0.05, 0.55)
+                double3 xformOp:translate = (0, -0.2, 0.75)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
         }
@@ -369,16 +416,16 @@ def Xform "World"
             custom string lapras:activityKey = "activity_s5a"
             custom string lapras:kind = "chair"
             custom string lapras:label = "Chair 5"
-            float xformOp:rotateY = 180
-            double3 xformOp:translate = (1.25, 0, 3.9000000000000004)
-            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY"]
+            float xformOp:rotateZ = 180
+            double3 xformOp:translate = (1.25, 3.9000000000000004, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
 
             def Cube "Seat"
             {
                 color3f[] primvars:displayColor = [(0.41960785, 0.44705883, 0.5019608)]
                 double size = 1
-                float3 xformOp:scale = (0.45, 0.05, 0.45)
-                double3 xformOp:translate = (0, 0.45, 0)
+                float3 xformOp:scale = (0.45, 0.45, 0.05)
+                double3 xformOp:translate = (0, 0, 0.45)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
 
@@ -386,8 +433,8 @@ def Xform "World"
             {
                 color3f[] primvars:displayColor = [(0.41960785, 0.44705883, 0.5019608)]
                 double size = 1
-                float3 xformOp:scale = (0.45, 0.55, 0.05)
-                double3 xformOp:translate = (0, 0.75, -0.2)
+                float3 xformOp:scale = (0.45, 0.05, 0.55)
+                double3 xformOp:translate = (0, -0.2, 0.75)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
         }
@@ -397,16 +444,16 @@ def Xform "World"
             custom string lapras:activityKey = "activity_s6a"
             custom string lapras:kind = "chair"
             custom string lapras:label = "Chair 6"
-            float xformOp:rotateY = 180
-            double3 xformOp:translate = (3.5, 0, 4.08)
-            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY"]
+            float xformOp:rotateZ = 180
+            double3 xformOp:translate = (3.5, 4.08, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
 
             def Cube "Seat"
             {
                 color3f[] primvars:displayColor = [(0.41960785, 0.44705883, 0.5019608)]
                 double size = 1
-                float3 xformOp:scale = (0.45, 0.05, 0.45)
-                double3 xformOp:translate = (0, 0.45, 0)
+                float3 xformOp:scale = (0.45, 0.45, 0.05)
+                double3 xformOp:translate = (0, 0, 0.45)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
 
@@ -414,8 +461,8 @@ def Xform "World"
             {
                 color3f[] primvars:displayColor = [(0.41960785, 0.44705883, 0.5019608)]
                 double size = 1
-                float3 xformOp:scale = (0.45, 0.55, 0.05)
-                double3 xformOp:translate = (0, 0.75, -0.2)
+                float3 xformOp:scale = (0.45, 0.05, 0.55)
+                double3 xformOp:translate = (0, -0.2, 0.75)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
         }
@@ -425,16 +472,16 @@ def Xform "World"
             custom string lapras:activityKey = "activity_s7a"
             custom string lapras:kind = "chair"
             custom string lapras:label = "Chair 7"
-            float xformOp:rotateY = -90
-            double3 xformOp:translate = (3.5, 0, 1.6800000000000002)
-            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY"]
+            float xformOp:rotateZ = 90
+            double3 xformOp:translate = (3.5, 1.6800000000000002, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
 
             def Cube "Seat"
             {
                 color3f[] primvars:displayColor = [(0.41960785, 0.44705883, 0.5019608)]
                 double size = 1
-                float3 xformOp:scale = (0.45, 0.05, 0.45)
-                double3 xformOp:translate = (0, 0.45, 0)
+                float3 xformOp:scale = (0.45, 0.45, 0.05)
+                double3 xformOp:translate = (0, 0, 0.45)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
 
@@ -442,8 +489,8 @@ def Xform "World"
             {
                 color3f[] primvars:displayColor = [(0.41960785, 0.44705883, 0.5019608)]
                 double size = 1
-                float3 xformOp:scale = (0.45, 0.55, 0.05)
-                double3 xformOp:translate = (0, 0.75, -0.2)
+                float3 xformOp:scale = (0.45, 0.05, 0.55)
+                double3 xformOp:translate = (0, -0.2, 0.75)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
         }
@@ -453,16 +500,16 @@ def Xform "World"
             custom string lapras:activityKey = "activity_s8a"
             custom string lapras:kind = "chair"
             custom string lapras:label = "Chair 8"
-            float xformOp:rotateY = -90
-            double3 xformOp:translate = (3.5, 0, 2.2800000000000002)
-            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY"]
+            float xformOp:rotateZ = 90
+            double3 xformOp:translate = (3.5, 2.2800000000000002, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
 
             def Cube "Seat"
             {
                 color3f[] primvars:displayColor = [(0.41960785, 0.44705883, 0.5019608)]
                 double size = 1
-                float3 xformOp:scale = (0.45, 0.05, 0.45)
-                double3 xformOp:translate = (0, 0.45, 0)
+                float3 xformOp:scale = (0.45, 0.45, 0.05)
+                double3 xformOp:translate = (0, 0, 0.45)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
 
@@ -470,8 +517,8 @@ def Xform "World"
             {
                 color3f[] primvars:displayColor = [(0.41960785, 0.44705883, 0.5019608)]
                 double size = 1
-                float3 xformOp:scale = (0.45, 0.55, 0.05)
-                double3 xformOp:translate = (0, 0.75, -0.2)
+                float3 xformOp:scale = (0.45, 0.05, 0.55)
+                double3 xformOp:translate = (0, -0.2, 0.75)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
         }
@@ -481,16 +528,16 @@ def Xform "World"
             custom string lapras:activityKey = "activity_s9a"
             custom string lapras:kind = "chair"
             custom string lapras:label = "Chair 9"
-            float xformOp:rotateY = -90
-            double3 xformOp:translate = (3.5, 0, 2.88)
-            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY"]
+            float xformOp:rotateZ = 90
+            double3 xformOp:translate = (3.5, 2.88, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
 
             def Cube "Seat"
             {
                 color3f[] primvars:displayColor = [(0.41960785, 0.44705883, 0.5019608)]
                 double size = 1
-                float3 xformOp:scale = (0.45, 0.05, 0.45)
-                double3 xformOp:translate = (0, 0.45, 0)
+                float3 xformOp:scale = (0.45, 0.45, 0.05)
+                double3 xformOp:translate = (0, 0, 0.45)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
 
@@ -498,8 +545,8 @@ def Xform "World"
             {
                 color3f[] primvars:displayColor = [(0.41960785, 0.44705883, 0.5019608)]
                 double size = 1
-                float3 xformOp:scale = (0.45, 0.55, 0.05)
-                double3 xformOp:translate = (0, 0.75, -0.2)
+                float3 xformOp:scale = (0.45, 0.05, 0.55)
+                double3 xformOp:translate = (0, -0.2, 0.75)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
         }
@@ -509,16 +556,16 @@ def Xform "World"
             custom string lapras:activityKey = "activity_s10a"
             custom string lapras:kind = "chair"
             custom string lapras:label = "Chair 10"
-            float xformOp:rotateY = -90
-            double3 xformOp:translate = (3.5, 0, 3.4799999999999995)
-            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY"]
+            float xformOp:rotateZ = 90
+            double3 xformOp:translate = (3.5, 3.4799999999999995, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
 
             def Cube "Seat"
             {
                 color3f[] primvars:displayColor = [(0.41960785, 0.44705883, 0.5019608)]
                 double size = 1
-                float3 xformOp:scale = (0.45, 0.05, 0.45)
-                double3 xformOp:translate = (0, 0.45, 0)
+                float3 xformOp:scale = (0.45, 0.45, 0.05)
+                double3 xformOp:translate = (0, 0, 0.45)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
 
@@ -526,8 +573,8 @@ def Xform "World"
             {
                 color3f[] primvars:displayColor = [(0.41960785, 0.44705883, 0.5019608)]
                 double size = 1
-                float3 xformOp:scale = (0.45, 0.55, 0.05)
-                double3 xformOp:translate = (0, 0.75, -0.2)
+                float3 xformOp:scale = (0.45, 0.05, 0.55)
+                double3 xformOp:translate = (0, -0.2, 0.75)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
         }
@@ -537,16 +584,16 @@ def Xform "World"
             custom string lapras:activityKey = "activity_s11a"
             custom string lapras:kind = "chair"
             custom string lapras:label = "Chair 11"
-            float xformOp:rotateY = 0
-            double3 xformOp:translate = (3.5, 0, 1.08)
-            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY"]
+            float xformOp:rotateZ = 0
+            double3 xformOp:translate = (3.5, 1.08, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
 
             def Cube "Seat"
             {
                 color3f[] primvars:displayColor = [(0.41960785, 0.44705883, 0.5019608)]
                 double size = 1
-                float3 xformOp:scale = (0.45, 0.05, 0.45)
-                double3 xformOp:translate = (0, 0.45, 0)
+                float3 xformOp:scale = (0.45, 0.45, 0.05)
+                double3 xformOp:translate = (0, 0, 0.45)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
 
@@ -554,8 +601,8 @@ def Xform "World"
             {
                 color3f[] primvars:displayColor = [(0.41960785, 0.44705883, 0.5019608)]
                 double size = 1
-                float3 xformOp:scale = (0.45, 0.55, 0.05)
-                double3 xformOp:translate = (0, 0.75, -0.2)
+                float3 xformOp:scale = (0.45, 0.05, 0.55)
+                double3 xformOp:translate = (0, -0.2, 0.75)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
         }
@@ -565,16 +612,16 @@ def Xform "World"
             custom string lapras:activityKey = "activity_s12a"
             custom string lapras:kind = "chair"
             custom string lapras:label = "Chair 12"
-            float xformOp:rotateY = 180
-            double3 xformOp:translate = (2.5, 0, 4.800000000000001)
-            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY"]
+            float xformOp:rotateZ = 180
+            double3 xformOp:translate = (2.5, 4.800000000000001, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
 
             def Cube "Seat"
             {
                 color3f[] primvars:displayColor = [(0.41960785, 0.44705883, 0.5019608)]
                 double size = 1
-                float3 xformOp:scale = (0.45, 0.05, 0.45)
-                double3 xformOp:translate = (0, 0.45, 0)
+                float3 xformOp:scale = (0.45, 0.45, 0.05)
+                double3 xformOp:translate = (0, 0, 0.45)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
 
@@ -582,8 +629,8 @@ def Xform "World"
             {
                 color3f[] primvars:displayColor = [(0.41960785, 0.44705883, 0.5019608)]
                 double size = 1
-                float3 xformOp:scale = (0.45, 0.55, 0.05)
-                double3 xformOp:translate = (0, 0.75, -0.2)
+                float3 xformOp:scale = (0.45, 0.05, 0.55)
+                double3 xformOp:translate = (0, -0.2, 0.75)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
         }
@@ -604,7 +651,7 @@ def Xform "World"
             custom string lapras:thresholdSourceKey = "distance_1_threshold_cm"
             color3f[] primvars:displayColor = [(0.9372549, 0.26666668, 0.26666668)]
             double radius = 0.05
-            double3 xformOp:translate = (0.18, 1.5, 3.9)
+            double3 xformOp:translate = (0.18, 3.9, 1.5)
             uniform token[] xformOpOrder = ["xformOp:translate"]
         }
 
@@ -621,7 +668,7 @@ def Xform "World"
             custom string lapras:thresholdSourceKey = "distance_2_threshold_cm"
             color3f[] primvars:displayColor = [(0.9372549, 0.26666668, 0.26666668)]
             double radius = 0.05
-            double3 xformOp:translate = (0.18, 1.5, 3.3)
+            double3 xformOp:translate = (0.18, 3.3, 1.5)
             uniform token[] xformOpOrder = ["xformOp:translate"]
         }
 
@@ -638,7 +685,7 @@ def Xform "World"
             custom string lapras:thresholdSourceKey = "distance_3_threshold_cm"
             color3f[] primvars:displayColor = [(0.9372549, 0.26666668, 0.26666668)]
             double radius = 0.05
-            double3 xformOp:translate = (0.18, 1.5, 2.1)
+            double3 xformOp:translate = (0.18, 2.1, 1.5)
             uniform token[] xformOpOrder = ["xformOp:translate"]
         }
 
@@ -671,7 +718,7 @@ def Xform "World"
             custom string lapras:thresholdSourceKey = "light_1_indoor_threshold"
             color3f[] primvars:displayColor = [(0.98039216, 0.8, 0.08235294)]
             double radius = 0.06
-            double3 xformOp:translate = (0.18, 2.3, 2.7)
+            double3 xformOp:translate = (0.18, 2.7, 2.3)
             uniform token[] xformOpOrder = ["xformOp:translate"]
         }
 
@@ -688,7 +735,7 @@ def Xform "World"
             custom string lapras:sourceKey = "temperature_1"
             color3f[] primvars:displayColor = [(0.8627451, 0.14901961, 0.14901961)]
             double radius = 0.06
-            double3 xformOp:translate = (4, 2.25, 0.23)
+            double3 xformOp:translate = (4, 0.23, 2.25)
             uniform token[] xformOpOrder = ["xformOp:translate"]
         }
 
@@ -705,7 +752,7 @@ def Xform "World"
             custom string lapras:thresholdSourceKey = "infrared_1_threshold_cm"
             color3f[] primvars:displayColor = [(0.95686275, 0.44705883, 0.7137255)]
             double radius = 0.05
-            double3 xformOp:translate = (4.82, 1.5, 4.08)
+            double3 xformOp:translate = (4.82, 4.08, 1.5)
             uniform token[] xformOpOrder = ["xformOp:translate"]
         }
 
@@ -722,7 +769,7 @@ def Xform "World"
             custom string lapras:thresholdSourceKey = "infrared_2_threshold_cm"
             color3f[] primvars:displayColor = [(0.95686275, 0.44705883, 0.7137255)]
             double radius = 0.05
-            double3 xformOp:translate = (4.82, 1.5, 3.48)
+            double3 xformOp:translate = (4.82, 3.48, 1.5)
             uniform token[] xformOpOrder = ["xformOp:translate"]
         }
 
@@ -739,7 +786,7 @@ def Xform "World"
             custom string lapras:thresholdSourceKey = "infrared_3_threshold_cm"
             color3f[] primvars:displayColor = [(0.95686275, 0.44705883, 0.7137255)]
             double radius = 0.05
-            double3 xformOp:translate = (4.82, 1.5, 2.28)
+            double3 xformOp:translate = (4.82, 2.28, 1.5)
             uniform token[] xformOpOrder = ["xformOp:translate"]
         }
 
@@ -756,7 +803,7 @@ def Xform "World"
             custom string lapras:thresholdSourceKey = "infrared_4_threshold_cm"
             color3f[] primvars:displayColor = [(0.95686275, 0.44705883, 0.7137255)]
             double radius = 0.05
-            double3 xformOp:translate = (4.82, 1.5, 1.68)
+            double3 xformOp:translate = (4.82, 1.68, 1.5)
             uniform token[] xformOpOrder = ["xformOp:translate"]
         }
 
@@ -771,7 +818,7 @@ def Xform "World"
             custom string lapras:sourceKey = "motion_status"
             color3f[] primvars:displayColor = [(0.91764706, 0.7019608, 0.03137255)]
             double radius = 0.06
-            double3 xformOp:translate = (4.82, 2.74, 0.42)
+            double3 xformOp:translate = (4.82, 0.42, 2.74)
             uniform token[] xformOpOrder = ["xformOp:translate"]
         }
 
@@ -786,7 +833,7 @@ def Xform "World"
             custom string lapras:sourceKey = "motion_status"
             color3f[] primvars:displayColor = [(0.91764706, 0.7019608, 0.03137255)]
             double radius = 0.06
-            double3 xformOp:translate = (0.18, 2.74, 1.5)
+            double3 xformOp:translate = (0.18, 1.5, 2.74)
             uniform token[] xformOpOrder = ["xformOp:translate"]
         }
 
@@ -801,7 +848,7 @@ def Xform "World"
             custom string lapras:sourceKey = "motion_status"
             color3f[] primvars:displayColor = [(0.91764706, 0.7019608, 0.03137255)]
             double radius = 0.06
-            double3 xformOp:translate = (0.18, 2.74, 2.7)
+            double3 xformOp:translate = (0.18, 2.7, 2.74)
             uniform token[] xformOpOrder = ["xformOp:translate"]
         }
 
@@ -816,7 +863,7 @@ def Xform "World"
             custom string lapras:sourceKey = "motion_status"
             color3f[] primvars:displayColor = [(0.91764706, 0.7019608, 0.03137255)]
             double radius = 0.06
-            double3 xformOp:translate = (0.18, 2.74, 3.9)
+            double3 xformOp:translate = (0.18, 3.9, 2.74)
             uniform token[] xformOpOrder = ["xformOp:translate"]
         }
 
@@ -831,7 +878,7 @@ def Xform "World"
             custom string lapras:sourceKey = "motion_status"
             color3f[] primvars:displayColor = [(0.91764706, 0.7019608, 0.03137255)]
             double radius = 0.06
-            double3 xformOp:translate = (3.9, 2.74, 1.68)
+            double3 xformOp:translate = (3.9, 1.68, 2.74)
             uniform token[] xformOpOrder = ["xformOp:translate"]
         }
 
@@ -846,7 +893,7 @@ def Xform "World"
             custom string lapras:sourceKey = "motion_status"
             color3f[] primvars:displayColor = [(0.91764706, 0.7019608, 0.03137255)]
             double radius = 0.06
-            double3 xformOp:translate = (3.9, 2.74, 2.88)
+            double3 xformOp:translate = (3.9, 2.88, 2.74)
             uniform token[] xformOpOrder = ["xformOp:translate"]
         }
 
@@ -861,7 +908,7 @@ def Xform "World"
             custom string lapras:sourceKey = "motion_status"
             color3f[] primvars:displayColor = [(0.91764706, 0.7019608, 0.03137255)]
             double radius = 0.06
-            double3 xformOp:translate = (3.9, 2.74, 4.08)
+            double3 xformOp:translate = (3.9, 4.08, 2.74)
             uniform token[] xformOpOrder = ["xformOp:translate"]
         }
 
@@ -876,7 +923,7 @@ def Xform "World"
             custom string lapras:sourceKey = "motion_status"
             color3f[] primvars:displayColor = [(0.91764706, 0.7019608, 0.03137255)]
             double radius = 0.06
-            double3 xformOp:translate = (0.18, 2.74, 5.7)
+            double3 xformOp:translate = (0.18, 5.7, 2.74)
             uniform token[] xformOpOrder = ["xformOp:translate"]
         }
 
@@ -891,7 +938,7 @@ def Xform "World"
             custom string lapras:sourceKey = "motion_status"
             color3f[] primvars:displayColor = [(0.91764706, 0.7019608, 0.03137255)]
             double radius = 0.06
-            double3 xformOp:translate = (1.25, 2.74, 5.82)
+            double3 xformOp:translate = (1.25, 5.82, 2.74)
             uniform token[] xformOpOrder = ["xformOp:translate"]
         }
 
@@ -906,7 +953,7 @@ def Xform "World"
             custom string lapras:sourceKey = "motion_status"
             color3f[] primvars:displayColor = [(0.91764706, 0.7019608, 0.03137255)]
             double radius = 0.06
-            double3 xformOp:translate = (3.25, 2.74, 5.82)
+            double3 xformOp:translate = (3.25, 5.82, 2.74)
             uniform token[] xformOpOrder = ["xformOp:translate"]
         }
     }

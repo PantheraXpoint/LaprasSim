@@ -1,0 +1,24 @@
+# ── generated datasets & renders (regenerable; kept on disk, out of git) ──
+out/
+*.mp4
+*.bin
+*.npz
+
+# ── python ──
+__pycache__/
+*.pyc
+
+# ── Claude Code local settings ──
+.claude/
+
+# ── Isaac Sim / kit run logs & scratch outputs ──
+*.log
+_example_output*/
+
+# ── legacy live-viewer stack (superseded by the Isaac dataset pipeline;
+#    left on disk but not tracked — these two are large, nested git repos) ──
+kit-app-template/
+web-viewer-sample/
+old_lapras_viz/
+scene/
+summary.txt

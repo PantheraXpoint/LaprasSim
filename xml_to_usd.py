@@ -12,8 +12,13 @@ Generates a USD stage matching the A-Frame/Three.js scene:
 Coordinate system mapping
 -------------------------
 XML:   x = left→right, y = floor→ceiling, z = top→bottom (depth)
-USD:   right-handed, Y up. We keep the XML axes unchanged (Y up, Z depth).
-       upAxis = "Y", metersPerUnit = 1.0.
+USD:   Z-up (Isaac Sim / navmesh / People convention). We remap natively:
+           USD.x = XML.x        (left→right, unchanged)
+           USD.y = XML.z         (depth   — XML "top→bottom")
+           USD.z = XML.y         (height  — XML "floor→ceiling")
+       i.e. we swap the height and depth axes rather than rotating a root
+       prim, so character facing directions stay clean in later checkpoints.
+       upAxis = "Z", metersPerUnit = 1.0.
 
 Usage
 -----
@@ -34,7 +39,7 @@ from pathlib import Path
 from typing import Optional, Tuple
 
 try:
-    from pxr import Gf, Sdf, Usd, UsdGeom, UsdLux, UsdShade, Vt
+    from pxr import Gf, Sdf, Usd, UsdGeom, UsdLux, UsdPhysics, UsdShade, Vt
 except ImportError:
     sys.stderr.write(
         "pxr (OpenUSD) not found. Install with `pip install usd-core`, or run "
@@ -81,6 +86,20 @@ def sattr(elem: ET.Element, name: str, default: str = "") -> str:
 
 
 # ---------------------------------------------------------------------------
+# coordinate remap:  XML (x, height, depth)  ->  USD Z-up (x, depth, height)
+# ---------------------------------------------------------------------------
+
+def to_usd_point(x: float, y: float, z: float) -> Tuple[float, float, float]:
+    """XML point (x, y=height, z=depth) -> USD Z-up point (x, z, y)."""
+    return (x, z, y)
+
+
+def to_usd_size(sx: float, sy: float, sz: float) -> Tuple[float, float, float]:
+    """XML box size (w, height, depth) -> USD Z-up size (w, depth, height)."""
+    return (sx, sz, sy)
+
+
+# ---------------------------------------------------------------------------
 # builders
 # ---------------------------------------------------------------------------
 
@@ -90,13 +109,21 @@ def make_cube(
     size: Tuple[float, float, float],
     center: Tuple[float, float, float],
     color: Tuple[float, float, float],
+    collider: bool = False,
 ) -> UsdGeom.Cube:
-    """Unit cube scaled to `size` and centered at `center`. Color via displayColor."""
+    """Unit cube scaled to `size` and centered at `center`. Color via displayColor.
+
+    `size`/`center` are given in XML coordinates (x, height, depth) and remapped
+    to USD Z-up here, so callers never deal with the axis swap. When `collider`
+    is set, a static collider (CollisionAPI, no rigid body) is applied.
+    """
     cube = UsdGeom.Cube.Define(stage, path)
     cube.GetSizeAttr().Set(1.0)
-    UsdGeom.Xformable(cube).AddTranslateOp().Set(Gf.Vec3d(*center))
-    UsdGeom.Xformable(cube).AddScaleOp().Set(Gf.Vec3f(*size))
+    UsdGeom.Xformable(cube).AddTranslateOp().Set(Gf.Vec3d(*to_usd_point(*center)))
+    UsdGeom.Xformable(cube).AddScaleOp().Set(Gf.Vec3f(*to_usd_size(*size)))
     cube.CreateDisplayColorAttr([Gf.Vec3f(*color)])
+    if collider:
+        UsdPhysics.CollisionAPI.Apply(cube.GetPrim())
     return cube
 
 
@@ -109,7 +136,7 @@ def make_sphere(
 ) -> UsdGeom.Sphere:
     sph = UsdGeom.Sphere.Define(stage, path)
     sph.GetRadiusAttr().Set(radius)
-    UsdGeom.Xformable(sph).AddTranslateOp().Set(Gf.Vec3d(*center))
+    UsdGeom.Xformable(sph).AddTranslateOp().Set(Gf.Vec3d(*to_usd_point(*center)))
     sph.CreateDisplayColorAttr([Gf.Vec3f(*color)])
     return sph
 
@@ -126,8 +153,73 @@ def add_lighting(stage: Usd.Stage, room_w: float, room_d: float, wall_h: float) 
     sun.CreateIntensityAttr(3000.0)
     sun.CreateColorAttr(Gf.Vec3f(1.0, 0.97, 0.94))
     sun.CreateAngleAttr(1.0)
-    # Pitch the sun down and slightly forward.
-    UsdGeom.Xformable(sun).AddRotateXYZOp().Set(Gf.Vec3f(-55.0, 30.0, 0.0))
+    # A DistantLight emits along its local -Z. In a Z-up stage we tilt it down
+    # from above: rotate -60° about X so the beam points down and forward.
+    UsdGeom.Xformable(sun).AddRotateXYZOp().Set(Gf.Vec3f(-60.0, 0.0, 30.0))
+
+
+def add_physics_scene(stage: Usd.Stage) -> None:
+    """A single UsdPhysics.Scene with Z-up gravity. Static colliders on the
+    floor and walls (applied in make_cube) reference this scene implicitly."""
+    scene = UsdPhysics.Scene.Define(stage, "/World/PhysicsScene")
+    scene.CreateGravityDirectionAttr(Gf.Vec3f(0.0, 0.0, -1.0))
+    scene.CreateGravityMagnitudeAttr(9.81)
+
+
+def add_interior_camera(stage: Usd.Stage, room: dict) -> None:
+    """A default camera standing inside the room, near the back wall at eye
+    height, looking across the room (+Y = into the depth) toward the door.
+    Without an interior camera the scene renders only the exterior white box."""
+    w, d, h = room["w"], room["d"], room["h"]
+    cam = UsdGeom.Camera.Define(stage, "/World/Camera")
+    # Position in XML coords (x, height, depth); remapped to Z-up by hand below.
+    eye_xml = (w / 2.0, 1.6, 0.6)   # centered on X, 1.6 m up, 0.6 m into the room
+    pos = to_usd_point(*eye_xml)
+    xf = UsdGeom.Xformable(cam)
+    xf.AddTranslateOp().Set(Gf.Vec3d(*pos))
+    # USD camera looks down local -Z with up = local +Y. Rotate +90° about X so
+    # it looks along world +Y (across the room) with world +Z up.
+    xf.AddRotateXOp().Set(90.0)
+    cam.CreateFocalLengthAttr(18.0)          # wide-ish, to see the interior
+    cam.CreateHorizontalApertureAttr(36.0)
+    cam.CreateVerticalApertureAttr(24.0)
+    cam.CreateClippingRangeAttr(Gf.Vec2f(0.05, 100.0))
+
+
+def add_radar_placeholder(stage: Usd.Stage, room: dict) -> None:
+    """Empty /World/Radar Xform mounted on the RIGHT wall at eye height, aimed
+    horizontally across the room (side view). This is the Checkpoint-3 mount:
+    a single wall radar targeting the IWR6843/IWRL6432AOP profile.
+
+    Wall choice (from smart_room.xml geometry): the right wall (x = room width)
+    is the only wall with a fully clear 1.5 m band — the left wall has a window
+    there plus the distance/light sensors, the back wall has the TV, and the
+    front wall is the door (the entry itself). Aiming -X gives a side view of a
+    person walking the depth axis and covers the door approach + both chair
+    clusters. Reported to the user; may be vetoed.
+
+    Pose is stored as USD Z-up: the mount sits just inside the right wall at
+    z = 1.5 m and looks along world -X. Checkpoint 3 reads lapras:aimDir /
+    lapras:mountHeight to build the OmniRadar orientation.
+    """
+    w, d, h = room["w"], room["d"], room["h"]
+    mount_height = 1.5
+    inset = 0.10  # sit just inside the wall so the sensor isn't embedded in it
+    # XML coords are (x, height, depth); remapped to USD Z-up by to_usd_point.
+    mount_xml = (w - inset, mount_height, d / 2.0)   # right wall, mid-depth
+    radar = UsdGeom.Xform.Define(stage, "/World/Radar")
+    xf = UsdGeom.Xformable(radar)
+    xf.AddTranslateOp().Set(Gf.Vec3d(*to_usd_point(*mount_xml)))
+    # We store only the mount position + a world-space boresight (lapras:aimDir).
+    # Checkpoint 3 authors the actual OmniRadar orientation from aimDir, using the
+    # RTX-radar sensor-frame convention (its forward axis differs from a camera's),
+    # verified empirically — so we deliberately do NOT bake a guessed rotation here.
+    prim = radar.GetPrim()
+    prim.CreateAttribute("lapras:role", Sdf.ValueTypeNames.String).Set("radar_mount")
+    prim.CreateAttribute("lapras:wall", Sdf.ValueTypeNames.String).Set("right")
+    prim.CreateAttribute("lapras:mountHeight", Sdf.ValueTypeNames.Float).Set(mount_height)
+    prim.CreateAttribute("lapras:aimDir", Sdf.ValueTypeNames.Float3).Set(
+        Gf.Vec3f(-1.0, 0.0, 0.0))   # world-space boresight (into the room)
 
 
 def build_room(stage: Usd.Stage, room_elem: ET.Element) -> dict:
@@ -150,6 +242,7 @@ def build_floor_and_ceiling(stage: Usd.Stage, room: dict) -> None:
         size=(w, 0.02, d),
         center=(w / 2.0, -0.01, d / 2.0),
         color=hex_to_rgb("#e4e9f0"),
+        collider=True,
     )
 
 
@@ -264,7 +357,11 @@ def _emit_wall_box(stage, wall_root, axis, a0, a1, y0, y1,
     else:  # z
         size = (perp_size, y1 - y0, a1 - a0)
         center = (perp_center, (y0 + y1) / 2.0, (a0 + a1) / 2.0)
-    make_cube(stage, f"{wall_root}/{name_hint}_{seg_idx}", size, center, color)
+    # Glass panes (thin window fill) are non-colliding; solid wall segments
+    # get a static collider so characters/objects can't pass through.
+    is_glass = name_hint == "Window"
+    make_cube(stage, f"{wall_root}/{name_hint}_{seg_idx}", size, center, color,
+              collider=not is_glass)
 
 
 # ---------------------------------------------------------------------------
@@ -311,23 +408,26 @@ def _bev_to_world(item: ET.Element, room: dict) -> Tuple[float, float]:
 
 def _build_chair(stage: Usd.Stage, prim_path: str, item: ET.Element,
                  room: dict, table_center: Tuple[float, float]) -> None:
-    """Build a chair in its own local frame (seat at origin, back at local -z),
-    then translate to (x, 0, z) and yaw it so the sitter faces the table."""
+    """Build a chair in its own local frame (seat at origin, back behind the
+    sitter), then translate onto the floor and yaw it so the sitter faces the
+    table. The child cubes are authored in XML-local coords and remapped to
+    Z-up by make_cube, so after the swap the chair's "facing" is local +Y."""
     x, z = _bev_to_world(item, room)
 
-    # Direction from the chair to the table; chair's local +Z is "facing".
+    # Direction from the chair to the table, in the USD ground plane (X, Y=depth).
     # Snap to the nearest cardinal axis so chairs on the same side share the
-    # same yaw (all left-side chairs face +x, all right-side chairs face -x).
+    # same yaw. The chair's local facing is +Y (see docstring); a RotateZ(theta)
+    # sends local +Y=(0,1) to (-sin theta, cos theta).
     dx = table_center[0] - x
     dz = table_center[1] - z
     if abs(dx) >= abs(dz):
-        yaw_deg = 90.0 if dx >= 0 else -90.0
+        yaw_deg = -90.0 if dx >= 0 else 90.0   # face +X / -X
     else:
-        yaw_deg = 0.0 if dz >= 0 else 180.0
+        yaw_deg = 0.0 if dz >= 0 else 180.0    # face +Y / -Y
 
     chair_xf = UsdGeom.Xform.Define(stage, prim_path)
-    UsdGeom.Xformable(chair_xf).AddTranslateOp().Set(Gf.Vec3d(x, 0.0, z))
-    UsdGeom.Xformable(chair_xf).AddRotateYOp().Set(yaw_deg)
+    UsdGeom.Xformable(chair_xf).AddTranslateOp().Set(Gf.Vec3d(*to_usd_point(x, 0.0, z)))
+    UsdGeom.Xformable(chair_xf).AddRotateZOp().Set(yaw_deg)
 
     color = hex_to_rgb("#6b7280")
     # Seat at local origin (sitting at y=0.45)
@@ -487,7 +587,7 @@ def convert(xml_path: Path, usd_path: Path) -> None:
     room = build_room(None, room_elem)  # stage not needed for dict
 
     stage = Usd.Stage.CreateNew(str(usd_path))
-    UsdGeom.SetStageUpAxis(stage, UsdGeom.Tokens.y)
+    UsdGeom.SetStageUpAxis(stage, UsdGeom.Tokens.z)
     UsdGeom.SetStageMetersPerUnit(stage, 1.0)
 
     # Default prim
@@ -495,8 +595,11 @@ def convert(xml_path: Path, usd_path: Path) -> None:
     stage.SetDefaultPrim(world.GetPrim())
     UsdGeom.Xform.Define(stage, "/World/Room")
 
+    add_physics_scene(stage)
     build_floor_and_ceiling(stage, room)
     add_lighting(stage, room["w"], room["d"], room["h"])
+    add_interior_camera(stage, room)
+    add_radar_placeholder(stage, room)
 
     # Walls (with openings)
     walls = root.find("walls")
